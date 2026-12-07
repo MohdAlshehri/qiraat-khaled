@@ -510,14 +510,6 @@ const clean = t => String(t||'')
   .replace(/^[ \t]*[-=–][ \t]*/gm,'• ')
   .replace(/[ \t]{2,}/g,' ').replace(/[ \t]+$/gm,'').replace(/^[ \t]+/gm,'')
   .replace(/\n{2,}/g,'\n').trim();
-  .replace(/([ً-ٍ])(?=[ء-ئب-وي])/g,'$1 ')
-  .replace(/[ \t]+([،؛؟!:.])/g,'$1')
-  .replace(new RegExp('([،؛؟!])(?=['+AR+'0-9٠-٩(])','g'),'$1 ')
-  .replace(new RegExp('\\)(?=['+AR+'])','g'),') ')
-  .replace(new RegExp('(['+AR+'])\\(','g'),'$1 (')
-  .replace(/^[ \t]*[-–][ \t]*(?=\S)/gm,'– ')
-  .replace(/[ \t]{2,}/g,' ')
-  .replace(/[ \t]+$/gm,'').replace(/^[ \t]+/gm,'').replace(/\n{2,}/g,'\n').trim();
 const linkAt = h => h.replace(/@(\w{1,30})/g, '<a href="https://x.com/$1" target="_blank" rel="noopener" dir="ltr">@$1</a>');
 const PAGE = 24;
 let bKind = '', bShown = PAGE;
