@@ -126,6 +126,8 @@ section.part{padding:72px 0 24px}
 .more button:hover{background:var(--navy);color:#fff}
 .badge{position:absolute;top:12px;right:12px;z-index:1;background:var(--gold);color:var(--navy);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;line-height:22px}
 
+/* typography for all card texts */
+.book .tx,.qcard blockquote,.book .nt,.qcard .qn,.note p{text-align:justify;text-align-last:right;text-justify:inter-word;word-spacing:.02em;hyphens:none}
 /* quotes: grid */
 .qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .qcard{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px 16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
@@ -226,6 +228,9 @@ footer a{color:var(--gold)}
   .journal::before{right:7px}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* محاذاة النصوص */
+.book .tx,.book .nt,.qcard blockquote,.qcard .qn,.note p{text-align:justify;text-align-last:right;text-justify:inter-word;word-spacing:.02em}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -495,7 +500,24 @@ const counts = { books:BOOKS.length, quotes:real(QUOTES), thoughts:real(THOUGHTS
 document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count]; });
 
 /* ===== الكتب ===== */
-const clean = t => String(t||'').replace(/([\u064B-\u064D])(?=[\u0621-\u0626\u0628-\u0648\u064A])/g,'$1 ').replace(/[ \t]+$/gm,'').replace(/\n{2,}/g,'\n').trim();
+const AR = 'ء-ي';
+const clean = t => String(t||'')
+  .replace(/([ً-ٍ])(?=[ء-ئب-وي])/g,'$1 ')
+  .replace(/[ \t]+([،؛:؟!.,])/g,'$1')
+  .replace(/([،؛؟!,])(?=[^\s\d٠-٩)\]»"'،؛.,!؟\-])/g,'$1 ')
+  .replace(/:(?=[ء-ي(])/g,': ')
+  .replace(/([ء-ي])\((?=\S)/g,'$1 (').replace(/\)(?=[ء-ي])/g,') ')
+  .replace(/^[ \t]*[-=–][ \t]*/gm,'• ')
+  .replace(/[ \t]{2,}/g,' ').replace(/[ \t]+$/gm,'').replace(/^[ \t]+/gm,'')
+  .replace(/\n{2,}/g,'\n').trim();
+  .replace(/([ً-ٍ])(?=[ء-ئب-وي])/g,'$1 ')
+  .replace(/[ \t]+([،؛؟!:.])/g,'$1')
+  .replace(new RegExp('([،؛؟!])(?=['+AR+'0-9٠-٩(])','g'),'$1 ')
+  .replace(new RegExp('\\)(?=['+AR+'])','g'),') ')
+  .replace(new RegExp('(['+AR+'])\\(','g'),'$1 (')
+  .replace(/^[ \t]*[-–][ \t]*(?=\S)/gm,'– ')
+  .replace(/[ \t]{2,}/g,' ')
+  .replace(/[ \t]+$/gm,'').replace(/^[ \t]+/gm,'').replace(/\n{2,}/g,'\n').trim();
 const linkAt = h => h.replace(/@(\w{1,30})/g, '<a href="https://x.com/$1" target="_blank" rel="noopener" dir="ltr">@$1</a>');
 const PAGE = 24;
 let bKind = '', bShown = PAGE;
