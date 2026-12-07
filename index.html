@@ -515,7 +515,7 @@ const cards = BORDER.map(i => { const b = BOOKS[i]; const d = dOf(b); const x = 
       ${b.text ? `<p class="tx">${linkAt(esc(clean(b.text)))}</p><button type="button" class="rm" hidden>اقرأ المزيد</button>` : ''}
       ${b.note ? `<p class="nt">${esc(b.note)}</p>` : ''}
       <div class="ft">
-        <time>${d ? both(d) : ''}</time>
+        <time title="${d ? both(d) : ''}">${d ? greg.format(d) : ''}</time>
         <div class="ic">
           <button type="button" data-a="copy" data-k="books" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
           <button type="button" class="gold" data-a="card" data-k="books" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
