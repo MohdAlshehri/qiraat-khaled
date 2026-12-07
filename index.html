@@ -83,10 +83,10 @@ section.part{padding:72px 0 24px}
 .shelf .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:22px}
 .book{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
 .book:hover{box-shadow:0 2px 4px rgba(23,54,93,.08),0 16px 34px -14px rgba(23,54,93,.3)}
-.book .cv{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy2);cursor:zoom-in}
+.book .cv{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;min-height:180px;overflow:hidden;background:var(--navy2);cursor:zoom-in}
 .book .cv:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .book .cv .bg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(20px) brightness(.72);transform:scale(1.1)}
-.book .cv img{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.book .cv img{position:relative;display:block;width:100%;height:auto;max-height:620px;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
 .book .cv:hover img{transform:scale(1.04)}
 .book .kind{position:absolute;bottom:12px;right:12px;background:rgba(247,243,232,.95);color:var(--navy);font-size:12.5px;font-weight:600;padding:0 12px;border-radius:999px;line-height:26px}
 .book .zoom{position:absolute;bottom:12px;left:12px;width:32px;height:32px;border-radius:50%;background:rgba(14,30,52,.55);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}
@@ -492,11 +492,12 @@ const ICO = {
   share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
   zoom:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
 };
+const med = u => String(u||'').replace('name=small','name=medium');
 const cards = BORDER.map(i => { const b = BOOKS[i]; const d = dOf(b); const x = xUrl(b.id);
   const el = document.createElement('article'); el.className = 'book'; el.dataset.i = i; el.dataset.kind = b.kind || '';
   el.dataset.q = norm([b.title,b.author,b.text,b.note,b.cat,b.kind].join(' '));
   el.innerHTML = `
-    ${b.cover ? `<button type="button" class="cv" data-zoom="${i}" aria-label="تكبير صورة ${esc(b.title||'الكتاب')}"><span class="bg" style="background-image:url('${b.cover}')" aria-hidden="true"></span><img src="${b.cover}" alt="${esc(b.title||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">${d && +d===newest ? '<span class="badge">جديد</span>' : ''}${b.kind ? `<span class="kind">${esc(b.kind)}</span>` : ''}<span class="zoom" aria-hidden="true">${ICO.zoom}</span></button>` : ''}
+    ${b.cover ? `<button type="button" class="cv" data-zoom="${i}" aria-label="تكبير صورة ${esc(b.title||'الكتاب')}"><span class="bg" style="background-image:url('${b.cover}')" aria-hidden="true"></span><img src="${med(b.cover)}" alt="${esc(b.title||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">${d && +d===newest ? '<span class="badge">جديد</span>' : ''}${b.kind ? `<span class="kind">${esc(b.kind)}</span>` : ''}<span class="zoom" aria-hidden="true">${ICO.zoom}</span></button>` : ''}
     <div class="bd">
       ${b.title ? `<div class="hd"><b>${esc(b.title)}</b>${b.author ? `<small>${esc(b.author)}</small>` : ''}</div>` : ''}
       ${b.text ? `<p class="tx">${linkAt(esc(clean(b.text)))}</p>` : ''}
@@ -522,6 +523,7 @@ function layout(){
 }
 let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { const w = $('#shelf').clientWidth; const n = w < 620 ? 1 : w < 960 ? 2 : 3; if(n !== colsN) layout(); }, 120); });
 if(document.fonts) document.fonts.ready.then(() => layout());
+let iT; $('#shelf').addEventListener('load', e => { if(e.target.tagName==='IMG'){ clearTimeout(iT); iT = setTimeout(layout, 150); } }, true);
 const KORDER = ['تعريف وقراءة','سير ذاتية','اقتباس وتعليق','وصل لمكتبتي','من أركان مكتبتي','مجلات'];
 const kindList = [...new Set(BOOKS.map(b => b.kind).filter(Boolean))].sort((x,y) => (KORDER.indexOf(x)+99)%99 - (KORDER.indexOf(y)+99)%99);
 $('#kinds').innerHTML = `<button type="button" class="on" data-k="">الكل <span>${BOOKS.length}</span></button>` +
