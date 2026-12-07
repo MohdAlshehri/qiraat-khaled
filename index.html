@@ -79,27 +79,39 @@ section.part{padding:72px 0 24px}
 .kinds button span{font-size:12px;color:var(--gold-ink);background:#F3EAD3;border-radius:999px;padding:0 8px;line-height:20px}
 .kinds button.on{background:var(--navy);border-color:var(--navy);color:#fff}
 .kinds button.on span{background:rgba(255,255,255,.16);color:var(--gold)}
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
-.book{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:right;box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
-.book:hover,.book:focus-visible{transform:translateY(-4px);box-shadow:0 2px 4px rgba(23,54,93,.08),0 18px 36px -12px rgba(23,54,93,.28)}
-.book:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.book .cv{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy2)}
-.book .cv .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.75);transform:scale(1.1)}
-.book .cv img{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .4s}
-.book:hover .cv img{transform:scale(1.03)}
-.book .kind{position:absolute;bottom:12px;right:12px;background:rgba(247,243,232,.95);color:var(--navy);font-size:12.5px;font-weight:600;padding:2px 12px;border-radius:999px;line-height:24px}
-.book .bd{padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
-.book b{display:block;font-family:Amiri,serif;font-size:21px;line-height:1.5;color:var(--navy)}
-.book small{display:block;font-size:14px;color:var(--muted);margin-top:-6px}
-.book .ex.big{-webkit-line-clamp:5;font-size:18.5px;margin-top:4px}
-.book .ex{font-family:Amiri,serif;font-size:17.5px;line-height:1.9;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;margin:2px 0 0}
-.book .ft{margin-top:auto;padding-top:10px;border-top:1px solid #F0E8DA;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
-.book .ft em{font-style:normal;color:var(--gold-ink);font-weight:600;white-space:nowrap}
+.shelf{display:flex;gap:22px;align-items:flex-start}
+.shelf .col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:22px}
+.book{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .25s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.book:hover{box-shadow:0 2px 4px rgba(23,54,93,.08),0 16px 34px -14px rgba(23,54,93,.3)}
+.book .cv{all:unset;box-sizing:border-box;display:block;width:100%;position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy2);cursor:zoom-in}
+.book .cv:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.book .cv .bg{position:absolute;inset:-24px;background-size:cover;background-position:center;filter:blur(20px) brightness(.72);transform:scale(1.1)}
+.book .cv img{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.book .cv:hover img{transform:scale(1.04)}
+.book .kind{position:absolute;bottom:12px;right:12px;background:rgba(247,243,232,.95);color:var(--navy);font-size:12.5px;font-weight:600;padding:0 12px;border-radius:999px;line-height:26px}
+.book .zoom{position:absolute;bottom:12px;left:12px;width:32px;height:32px;border-radius:50%;background:rgba(14,30,52,.55);color:#fff;display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.book .cv:hover .zoom,.book .cv:focus-visible .zoom{opacity:1}
+.book .bd{padding:16px 20px 14px;display:flex;flex-direction:column;gap:10px}
+.book .hd b{display:block;font-family:Amiri,serif;font-size:21px;line-height:1.45;color:var(--navy);font-weight:700}
+.book .hd small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.book .tx{margin:0;font-family:Amiri,serif;font-size:17.5px;line-height:1.85;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
+.book .tx a{color:var(--navy2);text-decoration:none;border-bottom:1px solid var(--gold)}
+.book .nt{margin:0;font-family:Amiri,serif;font-size:16.5px;line-height:1.8;color:var(--navy2);border-right:3px solid var(--gold);padding-right:12px}
+.book .ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid #F0E8DA;flex-wrap:wrap}
+.book .ft time{font-size:12.5px;color:var(--muted)}
+.book .ic{display:flex;gap:6px}
+.book .ic button,.book .ic a{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;text-decoration:none;transition:background .2s,border-color .2s}
+.book .ic button:hover,.book .ic a:hover{background:#F3EBDD;border-color:#CDBF9C}
+.book .ic .gold{background:var(--gold);border-color:var(--gold)}
+.book.hidden{display:none}
+.lb{padding:0;max-width:min(1000px,96vw);background:#0E1E34;color:#fff}
+.lb figure{margin:0;display:flex;flex-direction:column}
+.lb img{width:100%;max-height:78vh;object-fit:contain;background:#0E1E34}
+.lb figcaption{padding:14px 20px 18px;font-family:Amiri,serif;font-size:20px;line-height:1.5;text-align:right}
+.lb figcaption small{display:block;font-family:'IBM Plex Sans Arabic',sans-serif;font-size:13px;color:#AFC0D6}
 .more{display:flex;justify-content:center;margin-top:28px}
 .more button{min-height:48px;padding:0 28px;border-radius:14px;border:1px solid var(--navy);background:transparent;color:var(--navy);font-size:15px;font-weight:600;cursor:pointer}
 .more button:hover{background:var(--navy);color:#fff}
-.dlg .cv.wide{grid-column:1/-1;max-width:none;background:var(--navy2);border-radius:12px}
-.dlg .cv img{width:100%;max-height:60vh;object-fit:contain}
 .badge{position:absolute;top:12px;right:12px;z-index:1;background:var(--gold);color:var(--navy);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;line-height:22px}
 
 /* quotes: stage */
@@ -258,7 +270,7 @@ footer a{color:var(--gold)}
 <section class="part" id="books">
   <div class="wrap">
     <div class="head">
-      <div><h2>كتب <span class="num" data-count="books"></span></h2><p>كتب علّق عليها الأستاذ خالد: تعريف وقراءة، واقتباسات، وما وصل لمكتبته. اضغط على البطاقة لقراءة التعليق كاملاً.</p></div>
+      <div><h2>كتب <span class="num" data-count="books"></span></h2><p>كتب علّق عليها الأستاذ خالد: تعريف وقراءة، وسير ذاتية، واقتباسات، وما وصل لمكتبته. اضغط على الصورة لتكبيرها.</p></div>
     </div>
     <div class="kinds" id="kinds" role="group" aria-label="تصفية الكتب"></div>
     <div class="shelf" id="shelf"></div>
@@ -311,6 +323,7 @@ footer a{color:var(--gold)}
   <a href="#top" id="bsearch"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>بحث</a>
 </nav>
 
+<dialog id="lb" class="lb" aria-label="صورة الكتاب"><button class="x" id="lbX" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><figure><img id="lbImg" alt="" referrerpolicy="no-referrer"><figcaption id="lbCap"></figcaption></figure></dialog>
 <dialog id="dlg" aria-labelledby="dlgTitle">
   <button class="x" id="dlgX" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
   <div class="dlg" id="dlgBody"></div>
@@ -327,12 +340,9 @@ const BOOKS = [
   {"id": "2127020937186877897", "text": "سيرة ذاتية قرائية ثقافية\nجميلة بسيطة ممتعة", "kind": "سير ذاتية", "title": "قصة مكتبية", "cover": "https://pbs.twimg.com/media/HYSyQjaXYAA5edG?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HYSyQjaXYAA5edG?format=jpg&name=large"},
   {"id": "2126326977627922869", "text": "", "kind": "تعريف وقراءة", "title": "ربض المحبرة", "cover": "https://pbs.twimg.com/media/HYIvqDYX0AACIwM?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HYIvqDYX0AACIwM?format=jpg&name=large"},
   {"id": "2126053279205663049", "text": "(ليس هناك ماينقذنا من ملاحقة أحزاننا ويخرجنا من ذواتنا كالأطفال وعالمهم الخاص المسحور،\nإنه عالم البراءة والصدق والحرية ، العالم الذي لم يصبغ بصباغ التمويه والزيف ولم تنقسم فيه الحياة بعد ،\nكم أحب النظر في عيون الأطفال ، كلما نظرت في عيني طفل أحسست بمزيج من البهجة والإشفاق)", "kind": "اقتباس وتعليق", "title": "رحلة جبلية رحلة صعبة", "author": "فدوى طوقان", "cover": "https://pbs.twimg.com/media/HYFCLvuXAAAUKoq?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HYFCLvuXAAAUKoq?format=jpg&name=large"},
-  {"id": "2123346293456023997", "text": "بمناسبة الإجازة\nوتشجيعا للقراءة السحب على\nكتاب تفسير ابن كثير ٤ أجزاء\nلفائز واحد\nالمطلوب:\nكتابة الاسم\nبشرط داخل المملكة\nوالسحب يوم السبت ٩مساءً\nإن شاءالله ٠٠٠ دعواتكم", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/HXekMi7XAAEOYbs?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HXekMi7XAAEOYbs?format=jpg&name=large"},
   {"id": "2122951053511418181", "text": "كتاب لغوي قرآني يتناول مادة (أخذ)في القرآن الكريم من خلال تتبع ورود هذه المادة في الآيات القرآنية ودراسة صيغها اللغوية وتصريفاتها، وبيان دلالاتها ومعانيها بحسب السياق٠\nفالكتاب دراسة تطبيقية تجمع بين اللغة العربية والتدبر في القرآن الكريم ٠\nكتاب فريد في نوعه٠", "kind": "تعريف وقراءة", "title": "مادة (أخذ) في القرآن الكريم", "cover": "https://pbs.twimg.com/media/HXY8utHWIAAgc3J?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HXY8utHWIAAgc3J?format=jpg&name=large"},
   {"id": "2121951147783229671", "text": "(منذأن عرفت كلمة كتاب وأنا أرغب في الانتماء إليه بوصفه وطنا، إما:\nعن طريق إضافة كتب إليه من جانبي الشخصي\nوإما عن طريق العمل على إشاعة الكتاب الذي يكتبه غيري\nأي أن أكون مساهما في عملية نشر الكتاب)", "kind": "اقتباس وتعليق", "cover": "images/book-1.jpg", "coverL": "images/book-1.jpg", "title": "ذكريات عمر أكلته الحروف", "author": "نجيب المانع", "cat": "سير وذكريات", "note": "كلمة جميلة في حب هذا الهدف ونشره"},
-  {"id": "2120055701263266116", "text": "بمناسبة نزول المطر\nالسحب على تفسير فتح القدير\n٥ أجزاء لفائز واحد\nالمطلوب:\nكتابة الاسم في العام\nأو الخاص\nوبشرط داخل المملكة\nالسحب غدا الأربعاء ٩ مساءً\nإن شاء الله ٠٠٠دعواتكم", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/HWvzaqzXMAApqBS?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HWvzaqzXMAApqBS?format=jpg&name=large"},
   {"id": "2117863822601945465", "text": "يقدم المؤلف ٣٠٠قاعدة تهدف إلى تحسين جودة الحياة وتحقيق السلام النفسي\nوراحة البال،\nويتناول مجموعة من الأفكارالتي تساعد الإنسان على فهم نفسه والتعامل مع تحديات الحياة بحكمة،\nويؤكد أن السعادة ليست مرتبطة بكثرة الممتلكات وإنما بقدرة الفرد على الاستمتاع بالحياة والرضا بمالديه٠", "kind": "تعريف وقراءة", "cover": "images/book-2.jpg", "coverL": "images/book-2.jpg", "title": "رفاهية الروح", "author": "خالد المنيف", "cat": "جودة الحياة"},
-  {"id": "2115017004596007260", "text": "بمناسبة افتتاح نادي القرّاء\nالسحب على تفسير ابن كثير ٤أجزاء\nالمطلوب:\nكتابة الاسم في\nالعام أو الخاص\nوالمشاركة للجميع\nبشرط داخل المملكة\nالسحب يوم الخميس\nالساعه ٥ عصر إن شاءالله\nدعواتكم٠٠٠", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/HVoMwHTXEAAserC?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HVoMwHTXEAAserC?format=jpg&name=large"},
   {"id": "2111411568432881922", "text": "( يتناول الكتاب رحلة الإنسان منذ نشأته ليفك كل عقدة نفسية تعيقك ،ويفسر لك أسباب ألمك ومعاناتك مانحا إياك القدرة على اتخاذ قرارتك\nإنها دعوة لتحرير عقلك من المعتقدات السلبية عن ذاتك،\nوتغيير نظرتك للحياة جذريا٠\nأنت لست عقدك النفسية\nأنت الشخص الرائع الذي يختبئ خلفا)\nكتاب جميل مثري٠", "kind": "اقتباس وتعليق", "title": "فك عقدك النفسية", "author": "فهد بن مسلم", "cover": "https://pbs.twimg.com/media/HU09noDXMAAiUCe?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HU09noDXMAAiUCe?format=jpg&name=large"},
   {"id": "2110673436527718842", "text": "مجلة القصة مجلة أدبية تهتم بالقصة القصيرة وفنون الكتابة القصصية ،وتُعنى بالأدباء والكتّاب وإبراز تجاربهم الإبداعية ٠\nوتعد المجلات الأدبية من المصادر المهمة للقرّاء،\nصدرت من ١٩٦٤ الى١٩٦٥\nبإشراف الأديب محمود تيمور", "kind": "مجلات", "title": "مجلة القصة", "cover": "https://pbs.twimg.com/media/HUqeS3aWoAAmFly?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HUqeS3aWoAAmFly?format=jpg&name=large"},
   {"id": "2107852931219313103", "text": "من أشهر المؤلفات التي تناولت الأدب العربي وتطوره عبر العصور٠\nيتتبع مسيرة الأدب من العصر الجاهلي مرورا بالعصور الإسلامية المختلفة ثم الأدب في العصور المتأخرة والحديثة\nمع التعريف بأبرز الشعراء والكتّاب واتجاهاتهم وأعمالهم\n- كتاب يستحق القراءة والاقتناء في المكتبة الشخصية", "kind": "تعريف وقراءة", "title": "تاريخ الأدب العربي", "author": "عمر فروخ", "cover": "https://pbs.twimg.com/media/HUCZECyWkAE3okP?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HUCZECyWkAE3okP?format=jpg&name=large"},
@@ -340,17 +350,14 @@ const BOOKS = [
   {"id": "2100217248610755022", "text": "يستعرض ٧ أصناف يرتادون المكتبة:\n-الخبير: يمتلك المعرفة ويحب إظهارها\n-العوائل الشابة: الأسرالتي تزور المكتبة مع أطفالها\n-عالم السحر :\nالمهتمون بالكتب الغيبية\n-المستكشف : من يبحث عن الجديد\n-المتقاعد:شخصية لها سلوكها الخاص\n-المسافر:لايعرف السكوت\n-مؤرق العائلة:تسبب الإزعاج\n-الموظفون", "kind": "تعريف وقراءة", "title": "سبعة أصناف من الأشخاص تجدهم في المكتبات", "author": "شون بيثل", "cover": "https://pbs.twimg.com/media/HSV4c1zXcAAo_WY?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HSV4c1zXcAAo_WY?format=jpg&name=large"},
   {"id": "2099376956147945613", "text": "", "kind": "تعريف وقراءة", "cover": "https://pbs.twimg.com/amplify_video_thumb/2092897306664218624/img/gppjTH52Sx8uOnph.jpg", "coverL": "https://pbs.twimg.com/amplify_video_thumb/2092897306664218624/img/gppjTH52Sx8uOnph.jpg"},
   {"id": "2095992399981883743", "text": "من الكتب المناسبة لمن يحب الفوائد والنوادر والنقول من كتب التراث،\nوليس كتابا في موضوع\nعلمي واحد،\nجمع المؤلف مئات الفوائد من كتب السلف،ثم رتبها على أبواب ووضع لها فهرسا،\nمثال: فوائد في الحديث ،في أخبار العلماء في اللغة والأدب وحكايات متنوعة.وغيرها\nالكتاب وصل إلى٢٨٨٨فائدة،", "kind": "تعريف وقراءة", "cover": "https://pbs.twimg.com/media/HRZ1-O1WoAI4yOV?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HRZ1-O1WoAI4yOV?format=jpg&name=large"},
-  {"id": "2094472120679969048", "text": "تقديرا للمتابعين الكرام:\nالسحب على كتابين\nمن هذه الكتب\n(الفائز يختار منها)\nالمطلوب:\nكتابة الاسم على الخاص\nأو العام\n\nوالمشاركة مفتوحة للجميع\nالسحب غداالثلاثاء٩،٩ مساء", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/HREPSREXEAEhkcl?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HREPSREXEAEhkcl?format=jpg&name=large"},
   {"id": "2091712690766950802", "text": "كتاب أدبي وتاريخي مهم،\nيروي المؤلف ذكرياته وشهاداته على عدد كبير من أعلام الأدب والفكر والصحافة في القرن العشرين،\nولا يكتفي بذكر سيرهم بل يقدم جوانب شخصية ومواقف وذكريات عاشها معهم ،\nويمتاز الكتاب بأنه يقدم صورة للحياة الأدبية والفكرية في العالم العربي٠\n- الكتاب جميل وممتع٠", "kind": "سير ذاتية", "title": "وديع فلسطين يتحدث عن أعلام عصره", "cover": "https://pbs.twimg.com/media/HQdBmgAWUAAJR-e?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HQdBmgAWUAAJR-e?format=jpg&name=large"},
   {"id": "2090075913736114265", "text": "في هذه الرواية يجتاز خمسة أشخاص عتبة المكتبة الصغيرة التي تديرها سايوري كوماتشي في طوكيو ،\nالقاسم المشترك بينهم أنهم على مفترق طرق في حياتهم،ولكل منهم سوف تقدم سايوري كتابا غير متوقع،\nمختلفا عن الذي أتى من أجله كتابا سيساعده في تغيير حياته وصياغة مصيره من جديد٠\n- رواية جميلة", "kind": "تعريف وقراءة", "title": "مكتبة الأحلام السرية", "author": "ميتشيكو أوياما", "cover": "https://pbs.twimg.com/media/HQFw9i9XkAEjXR5?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HQFw9i9XkAEjXR5?format=jpg&name=large"},
   {"id": "2089096518452080743", "text": "ضيف جديد ثقيل في مكتبتي\nمن مصر الحبيبة\nمجلة الثقافة ٣٠ مجلدا\nأشرف عليها الأديب أحمد أمين\n(ماشاء الله لا قوة إلا بالله)", "kind": "وصل لمكتبتي", "cover": "https://pbs.twimg.com/amplify_video_thumb/2089096429872533504/img/SzmN8BXFMssfRGcK.jpg", "coverL": "https://pbs.twimg.com/amplify_video_thumb/2089096429872533504/img/SzmN8BXFMssfRGcK.jpg"},
   {"id": "2087983603804213502", "text": "(مع كل خميس سيرة ذاتية)\nموضوع الكتاب:\nيعرض حياة ابن حزم وظروف نشأته في البيئة الأندلسية وتحولاتها السياسية والثقافية،\nويوضح الكتاب تكوين ابن حزم العلمي،\nوبناء أصول المذهب الظاهري لديه واعتماده على النصوص الشرعية،\nكتاب متميز في طرحه لهذه السيرة والشخصية المثيرة٠", "kind": "سير ذاتية", "title": "منجنيق الغرب", "cover": "https://pbs.twimg.com/media/HPoCAdpWsAAhDwQ?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HPoCAdpWsAAhDwQ?format=jpg&name=large"},
   {"id": "2085442609418322111", "text": "(مع كل خميس: سيرة ذاتية)\nيتناول الكتاب خواطر وتأملات يجمع بين السيرة الذاتية والمشاهدات الشخصية والموضوعات الفكرية،\nويعرض تجاربه عن أشخاص وأحداث وأماكن مع التأمل في أثر العزلة والتواري في حياة الناس\nيمتاز بلغة عربية أدبية ،\nيغلب عليها الطابع التأملي٠\nكتاب جدير بالاقتناءوالقراءة٠", "kind": "سير ذاتية", "title": "ذاكرة العزلة والتواري", "author": "إبراهيم بن عبدالرحمن التركي", "cover": "https://pbs.twimg.com/media/HPD6_zqXQAAVTWo?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HPD6_zqXQAAVTWo?format=jpg&name=large"},
-  {"id": "2085003401524305980", "text": "السحب على ٣ كتب\nالمطلوب:\nكتابة الاسم على العام أو الخاص\nبشرط داخل المملكة لسهولة الشحن،\nوالمشاركة مفتوحة للجميع\nالسحب إن شاء الله:\nغدا الخميس ٩،٩ مساءً\n\nدعواتكم", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/HO9riaiXIAAFr3x?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HO9riaiXIAAFr3x?format=jpg&name=large"},
   {"id": "2082874444620456001", "text": "ضيوف جدد لمكتبتي\nمن هذه الدار الجميلة\nومقرهم في الرياض ٠", "kind": "وصل لمكتبتي", "cover": "https://pbs.twimg.com/media/HOfbNPwXkAAwFo-?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HOfbNPwXkAAwFo-?format=jpg&name=large"},
   {"id": "2081964607912955947", "text": "من أركان مكتبتي:\nخصصت ركنا لكتب أشهر مقالات الأدباء المعروفين،\nتنهل منهم الفكرة الرائدة،\nوالكلمة الجميلة\nوالأسلوب العذب\nوتباين الأساليب منهم مما يثري القارئ ويكون في دوحة الأدب والجمال٠", "kind": "من أركان مكتبتي", "cover": "https://pbs.twimg.com/media/HOSfw9RbAAArAYp?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HOSfw9RbAAArAYp?format=jpg&name=large"},
   {"id": "2080658862240120840", "text": "الكتاب سيرة ذاتية يروي فيها المؤلف أبرز محطات حياته العلمية والعملية ، مستعرضا مامر به من تجارب ومواقف وشخصيات تركت أثرا في مسيرته،\nويضم الكتاب ملحقا يضيف فيه أحداثا وذكريات لم يتناولها الجزء الأول٠\nالكتاب تجربة ثرية يستحق القراءة والاقتناء في المكتبة ٠", "kind": "سير ذاتية", "title": "حديث السنين", "author": "إبراهيم السامرائي", "cover": "https://pbs.twimg.com/media/HN_8NBAXAAA6IvK?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HN_8NBAXAAA6IvK?format=jpg&name=large"},
-  {"id": "2079630059124445377", "text": "فرصة:(تشجيعا للقراءة)\n\nالسحب على ٤ كتب لفائز واحد\n\nالمطلوب: كتابة الاسم على العام أو الخاص\nبشرط داخل المملكة،\nوالمشاركة للجميع٠\nالسحب يوم الخميس\nالساعة ١١،١١ صباحا\n\nدعواتكم٠٠", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/HNxUg18XQAAL2Na?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HNxUg18XQAAL2Na?format=jpg&name=large"},
   {"id": "2079008188892938537", "text": "يروي الشاعر مراحل حياته\nمنذ نشأته،\nويتناول تجاربه الشخصية والأدبية والسياسية ،\nمستعرضا الأحداث التي عاشها في العراق والعالم العربي،\nيتميز بأسلوبه الأدبي الرفيع٠\nالكتاب تجربة تستحق الاقتناء والقراءة ٠", "kind": "سير ذاتية", "title": "ذكرياتي", "author": "محمد مهدي الجواهري", "cover": "https://pbs.twimg.com/media/HNoe66hXUAAlpPo?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HNoe66hXUAAlpPo?format=jpg&name=large"},
   {"id": "2077731397406527618", "text": "يعد الكتاب مرجعا ثقافيا يقدم عرضا مختصرا لأبرز الكتب التي تركت أثرا كبيرا في الفكر والأدب والعلم خلال قرن كامل\nيعرّف القارىء بكل كتاب ويبين مؤلفه،وفكرته الرئيسة وأهميته،وتأثيره في الثقافة الإنسانية ٠\n\nالكتاب إضافة للمكتبة يستحق الاقتناء والقراءة ٠", "kind": "تعريف وقراءة", "title": "أهم مائة كتاب في مائة عام", "cover": "https://pbs.twimg.com/media/HNWVr6WWsAAzGj3?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HNWVr6WWsAAzGj3?format=jpg&name=large"},
   {"id": "2074846165267304674", "text": "ضيوف جدد في مكتبتي\nمن هذا المتجر الجميل\n\n@Asfar_Bookstore", "kind": "وصل لمكتبتي", "title": "جمهرة المقالات", "author": "عباس محمود العقاد", "cover": "https://pbs.twimg.com/media/HMtVlUjWwAABwme?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HMtVlUjWwAABwme?format=jpg&name=large"},
@@ -373,7 +380,6 @@ const BOOKS = [
   {"id": "2041604113616490558", "text": "علماء نجد:\nموسوعة وثائقية تراجمية،\nتوثيق سير علماء المذهب الحنبلي في نجد من القرن الثامن إلى القرن الخامس عشر الهجري\n———————————-\nالخزانة النجدية:\nموسوعة تاريخيّة تضم عددا من المخطوطات والوثائق التي تؤرخ لتاريخ نجد الاجتماعي والسياسي ،وتراجم الأعلام .\n———————-\nكتب تؤرخ لنجد٠", "kind": "تعريف وقراءة", "cover": "https://pbs.twimg.com/media/HFU8F6Xa8AMnerC?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HFU8F6Xa8AMnerC?format=jpg&name=large"},
   {"id": "2036916703393657112", "text": "في الخمسين:\n-رسخ عني أنه لاخسارة أكبر من أن يربح الإنسان الآخرين ويخسر نفسه\n-لم يعد المظهر يخدعني\n-أكثر وعيا بقيمة الوقت\n-حجم ما أرفضه أكبر من حجم ما أقبله\n- أصبحت أكثر وعيا بمعنى الثقافة والحرية\n-هدأت نفسي وعقلي قليلا\n- زادت درجة تأملي لأحوال الدنيا\n- لم يعد رضا الآخرين يعنيني", "kind": "تعريف وقراءة", "title": "في الخمسين عرفت طريقي", "author": "محمود الربيعي", "cover": "https://pbs.twimg.com/media/HESU8PvbYAAZdIb?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HESU8PvbYAAZdIb?format=jpg&name=large"},
   {"id": "2035853474852655209", "text": "(يرصد هذا الكتاب مصائر مايقرب من ٤٠٠ مكتبة شخصية لعلماء عرب معاصرين،\nمن اختصاصات مختلفة وبلدان عربية متنوعة،\nبيعت أو أهديت في حياتهم أو بعدمماتهم إلى مؤسسات علمية لكي يُفيد منها الباحثون\nوتكون تذكارا لأصحابها)\nالكتاب جديد في موضوعه\nجميل في طرحه، راق لي\nيستحق القراءة والاقتناء ٠", "kind": "اقتباس وتعليق", "cover": "https://pbs.twimg.com/media/HEDN8QqXcAACzle?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HEDN8QqXcAACzle?format=jpg&name=large"},
-  {"id": "2033688773255696881", "text": "مسابقة خفيفة:\nسأعرض عدة كتب في المجال الأدبي،\nالمطلوب معرفة اثنين من مؤلفي هذه الكتب وتحصل عليها٠٠مع الشحن مجاناً\nداخل المملكة\nوسيتم السحب على الفائزين", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/HDkdJ-1XcAApsei?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HDkdJ-1XcAApsei?format=jpg&name=large"},
   {"id": "2032631238108844215", "text": "من أفكار مكتبتي:\nخصصت ركنا خاصا\nلأي مؤلف له ثلاثة كتب وأكثر\nبغض النظر عن تخصصه وجنسيته،\nووجدتها طريقة جميلة لي،\n(ماشاء الله لاقوة إلا بالله)", "kind": "من أركان مكتبتي", "cover": "https://pbs.twimg.com/media/HDVbVKKWkAEbl0w?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HDVbVKKWkAEbl0w?format=jpg&name=large"},
   {"id": "2023696484470780403", "text": "مقترح قراءات شهر رمضان تكون في التفسير:(جربتها)\nمثال :(الأجزاء)\n١-٥ تفسير ابن كثير\n٦-١٠ تفسير القرطبي\n١١-١٥ تفسير الطبري\n١٦-٢٠ تفسير البغوي\n٢١-٢٥ تفسير التحرير\n٢٦-٣٠ تفسير السعدي\n\nمن فوائد هذه الطريقة:\nالبعد عن الملل\nمعرفة طرق المفسرين\nتعطيك تصور عام للتفسير\nتعودك الصبر٠", "kind": "تعريف وقراءة", "cover": "https://pbs.twimg.com/media/HBWdN9BbcAATZqe?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HBWdN9BbcAATZqe?format=jpg&name=large"},
   {"id": "2019834205207949608", "text": "في مكتبتي:\nسلسلة جميلة خفيفة من روائع الأدباء والمفكرين،\nيبدأ الكتاب بتعريف بالمؤلف\nثم يختار نخبة ومقتطفات من كتاباته الجميلة،\nفكرة الإصدار جميلة تعطيك فكرة عن أسلوب الكاتب،\nمنها تشويق ومنها تصور لكتاباته قبل أن تقتني كتبه وهل يناسبك أم لا؟", "kind": "من أركان مكتبتي", "cover": "https://pbs.twimg.com/media/HAfka-tXoAAWhup?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HAfka-tXoAAWhup?format=jpg&name=large"},
@@ -422,7 +428,6 @@ const BOOKS = [
   {"id": "1909851757745676453", "text": "(يتقصى المؤلف أصول الكتابة ومراحل تطورها عبر العصور،\nبداية من أقدم النقوش المحفورة على الأحجار والعظام وصولا إلى لغة الكمبيوتر والإنترنت،ويضم الكتاب أكثر من ١٥٠ صورة إيضاحية لأمثلة عديدة على أشكال الكتابة من مختلف أنحاء العالم )", "kind": "اقتباس وتعليق", "title": "تاريخ الكتابة", "author": "ستيفن روجر فيشر", "cover": "https://pbs.twimg.com/media/GoEoDJ6XkAA1OuU?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/GoEoDJ6XkAA1OuU?format=jpg&name=large"},
   {"id": "1909146901233987972", "text": "(يسرد هذا الكتاب التاريخ الكامل للقراءة ،منذ أول ظهور للرموز والعلامات في حضارات الشرق الأوسط وانتهاء بالنصوص الالكترونية في وقتنا الحاضر٠\nويتناول الأشكال القديمة للقراءة والأساليب المتنوعة لقراءة أنظمة الكتابة المختلفة\nويتناول كيف غيرت الطباعة وجه المجتمع نحو القراءة بالكامل)", "kind": "اقتباس وتعليق", "title": "تاريخ القراءة", "author": "ستيفن روجر فيشر", "cover": "https://pbs.twimg.com/media/Gn6m_BRXIAANDwC?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/Gn6m_BRXIAANDwC?format=jpg&name=large"},
   {"id": "1908278749256413374", "text": "سيرة ذاتية ملهمة،\nعاصر الملوك ونهل منهم،\nوتنقل بين وزارة الإعلام ثم الصحة، وسفيرا بين عدد من الدول، وغيرها\nورصد أحداثا تاريخية معاصرة،\nوكان له بصمة في ذلك،\nميزة كتابه رصد لأحداث كثيرة على مستوى الوطن،\nويؤخذ عليه التفصيل في الأحداث،\nكتابه قد يثري يثري المسؤول،\nوهو إضافة للمكتبة٠", "kind": "سير ذاتية", "title": "جميل الحجيلان: مسيرة في عهد سبعة ملوك", "cover": "https://pbs.twimg.com/media/GnuRZ4MXwAAqI0l?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/GnuRZ4MXwAAqI0l?format=jpg&name=large"},
-  {"id": "1907405551471825133", "text": "٠٠٠٠/١٠/٤\nفي مثل هذا اليوم قدمت\nإلى الدنيا،\nبهذه المناسبة أقدم لمحبي اللغة العربية ومجلاتها،\nمجلة لغة العرب (مجلة أدبية علمية تاريخية صدرت في العراق )\n١٨ مجلدا\nستوزع على ٣ أشخاص لكل واحد ٦ مجلدات،\n\nمن أرادها كتابة اسمه ثم السحب عليها،\n(بشرط داخل المملكة لسهولة الشحن)\nدعواتكم٠٠", "kind": "مسابقات", "cover": "https://pbs.twimg.com/media/Gnh3PDwWUAAv1ge?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/Gnh3PDwWUAAv1ge?format=jpg&name=large"},
   {"id": "1902149420155858976", "text": "قطعت رحلة جميلة مع الكتاب\nحين تحدث المؤلف عن٨٣٠ عالما،\nوعر\nبدأها بالإمام محمد بن عبدالوهاب\nكل عالم يتحدث عن سيرته وحياته العلمية وتأثيره،\n\nمجهود ضخم محفز للقاريء على القراءة والهمة العالية،\nتميز المؤلف بالتنظيم وسهولة الأسلوب\"\n- الكتاب ثروة تاريخيّة وعلمية٠", "kind": "تعريف وقراءة", "title": "علماء نجد خلال ثمانية قرون", "author": "عبدالله البسام", "cover": "https://pbs.twimg.com/media/GmXKzpebUAAkClK?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/GmXKzpebUAAkClK?format=jpg&name=large"},
   {"id": "1900580835893432335", "text": "ابراهيم المازني:\nشاعر وروائي وناقد وكاتب مصري، عُرف بأسلوبه الساخر،\nمن رواد النهضة الأدبية،\n\nطلبت من المكتبة جمع كتبه كلها\nووضعها في مجلدات وإخراجها بهذا الشكل واللون، لتنضم إلى إخوتها في مكتبتي٠", "kind": "من أركان مكتبتي", "cover": "https://pbs.twimg.com/media/GmA4J0RXYAAFYH8?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/GmA4J0RXYAAFYH8?format=jpg&name=large"},
   {"id": "1898751386306699705", "text": "زكي نجيب محمود١٩٠٥-١٩٩٣\nمفكر وفيلسوف مصري ،\nيلقب أديب الفلاسفة لاشنغاله بالأدب والفلسفة في نفس الوقت، له كتب كثيرة،\n(مع التحفظ على بعض أفكاره)\n\nاخترت مجموعة منها وطلبت من المكتبة جمعها وتجليدها بهذا الشكل واللون فخرجت لنا بهذه الصورة٠", "kind": "من أركان مكتبتي", "cover": "https://pbs.twimg.com/media/Glm4URtX0AAoVeK?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/Glm4URtX0AAoVeK?format=jpg&name=large"},
@@ -476,20 +481,48 @@ const counts = { books:BOOKS.length, quotes:real(QUOTES), thoughts:real(THOUGHTS
 document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count]; });
 
 /* ===== الكتب ===== */
+const clean = t => String(t||'').replace(/[ \t]+$/gm,'').replace(/\n{2,}/g,'\n').trim();
+const linkAt = h => h.replace(/@(\w{1,30})/g, '<a href="https://x.com/$1" target="_blank" rel="noopener" dir="ltr">@$1</a>');
 const PAGE = 24;
 let bKind = '', bShown = PAGE;
 const BORDER = BOOKS.map((b,i) => i).sort((a,b) => (dOf(BOOKS[b])||0) - (dOf(BOOKS[a])||0));
 const newest = Math.max(...BOOKS.map(b => +dOf(b) || 0));
-$('#shelf').innerHTML = BORDER.map(i => { const b = BOOKS[i]; const d = dOf(b); return `
-  <button class="book" data-i="${i}" data-kind="${esc(b.kind||'')}" data-q="${esc(norm([b.title,b.author,b.text,b.note,b.cat,b.kind].join(' ')))}">
-    <span class="cv"><span class="bg" style="background-image:url('${b.cover}')" aria-hidden="true"></span><img src="${b.cover}" alt="${esc(b.title||b.kind||'')}" loading="lazy" referrerpolicy="no-referrer">${d && +d===newest ? '<span class="badge">جديد</span>' : ''}${b.kind ? `<span class="kind">${esc(b.kind)}</span>` : ''}</span>
-    <span class="bd">
-      ${b.title ? `<b>${esc(b.title)}</b>${b.author ? `<small>${esc(b.author)}</small>` : ''}` : ''}
-      <span class="ex${b.title ? '' : ' big'}">${esc(b.text || '')}</span>
-      <span class="ft"><span>${d ? greg.format(d) : ''}</span><em>اقرأ التعليق ←</em></span>
-    </span>
-  </button>`; }).join('');
-const KORDER = ['تعريف وقراءة','سير ذاتية','اقتباس وتعليق','وصل لمكتبتي','من أركان مكتبتي','مجلات','مسابقات'];
+const ICO = {
+  copy:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>',
+  share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
+  zoom:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
+};
+const cards = BORDER.map(i => { const b = BOOKS[i]; const d = dOf(b); const x = xUrl(b.id);
+  const el = document.createElement('article'); el.className = 'book'; el.dataset.i = i; el.dataset.kind = b.kind || '';
+  el.dataset.q = norm([b.title,b.author,b.text,b.note,b.cat,b.kind].join(' '));
+  el.innerHTML = `
+    ${b.cover ? `<button type="button" class="cv" data-zoom="${i}" aria-label="تكبير صورة ${esc(b.title||'الكتاب')}"><span class="bg" style="background-image:url('${b.cover}')" aria-hidden="true"></span><img src="${b.cover}" alt="${esc(b.title||'')}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.visibility='hidden'">${d && +d===newest ? '<span class="badge">جديد</span>' : ''}${b.kind ? `<span class="kind">${esc(b.kind)}</span>` : ''}<span class="zoom" aria-hidden="true">${ICO.zoom}</span></button>` : ''}
+    <div class="bd">
+      ${b.title ? `<div class="hd"><b>${esc(b.title)}</b>${b.author ? `<small>${esc(b.author)}</small>` : ''}</div>` : ''}
+      ${b.text ? `<p class="tx">${linkAt(esc(clean(b.text)))}</p>` : ''}
+      ${b.note ? `<p class="nt">${esc(b.note)}</p>` : ''}
+      <div class="ft">
+        <time>${d ? both(d) : ''}</time>
+        <div class="ic">
+          <button type="button" data-a="copy" data-k="books" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
+          <button type="button" class="gold" data-a="card" data-k="books" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
+          ${x ? `<a href="${x}" target="_blank" rel="noopener" aria-label="عرض على X" title="عرض على X">${IC.x}</a>` : ''}
+        </div>
+      </div>
+    </div>`;
+  return el; });
+let colsN = 0;
+function layout(){
+  const w = $('#shelf').clientWidth; const n = w < 620 ? 1 : w < 960 ? 2 : 3;
+  const vis = cards.filter(c => !c.classList.contains('hidden'));
+  const sh = $('#shelf'); sh.innerHTML = '';
+  const cols = Array.from({length:n}, () => { const c = document.createElement('div'); c.className = 'col'; sh.appendChild(c); return c; });
+  vis.forEach(c => { let m = cols[0]; cols.forEach(k => { if(k.offsetHeight < m.offsetHeight) m = k; }); m.appendChild(c); });
+  colsN = n;
+}
+let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { const w = $('#shelf').clientWidth; const n = w < 620 ? 1 : w < 960 ? 2 : 3; if(n !== colsN) layout(); }, 120); });
+if(document.fonts) document.fonts.ready.then(() => layout());
+const KORDER = ['تعريف وقراءة','سير ذاتية','اقتباس وتعليق','وصل لمكتبتي','من أركان مكتبتي','مجلات'];
 const kindList = [...new Set(BOOKS.map(b => b.kind).filter(Boolean))].sort((x,y) => (KORDER.indexOf(x)+99)%99 - (KORDER.indexOf(y)+99)%99);
 $('#kinds').innerHTML = `<button type="button" class="on" data-k="">الكل <span>${BOOKS.length}</span></button>` +
   kindList.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)} <span>${BOOKS.filter(b => b.kind===k).length}</span></button>`).join('');
@@ -497,24 +530,19 @@ $('#kinds').onclick = e => { const b = e.target.closest('button'); if(!b) return
   document.querySelectorAll('#kinds button').forEach(x => x.classList.toggle('on', x === b)); filter(); };
 $('#more button').onclick = () => { bShown += PAGE; filter(); };
 
-const dlg = $('#dlg');
+const lb = $('#lb');
 $('#shelf').addEventListener('click', e => {
-  const el = e.target.closest('.book'); if(!el) return;
-  const b = BOOKS[+el.dataset.i];
-  $('#dlgBody').innerHTML = `
-    <div class="cv${b.wide?' wide':''}"><img src="${b.coverL||b.cover}" alt="${esc(b.title||b.kind||'')}" referrerpolicy="no-referrer"></div>
-    <div>
-      <h3 id="dlgTitle">${esc(b.title || b.kind || 'تعليق على كتاب')}</h3>
-      <div class="by">${esc(b.author||'')} ${b.title && b.kind ? `<span class="tagx">${esc(b.kind)}</span>` : ''}${b.cat ? ` <span class="tagx">${esc(b.cat)}</span>` : ''}</div>
-      <p class="txt">${esc(b.text||'').replace(/@(\w{1,30})/g, '<a href="https://x.com/$1" target="_blank" rel="noopener" dir="ltr">@$1</a>')}</p>
-      ${b.note ? `<p class="mine amiri">${esc(b.note)}</p>` : ''}
-      <div class="meta">${both(dOf(b))}</div>
-      ${acts('books', +el.dataset.i, b.id)}
-    </div>`;
-  dlg.showModal();
+  const z = e.target.closest('[data-zoom]'); if(!z) return;
+  const b = BOOKS[+z.dataset.zoom];
+  $('#lbImg').src = b.coverL || b.cover; $('#lbImg').alt = b.title || '';
+  $('#lbCap').innerHTML = b.title ? `${esc(b.title)}${b.author ? `<small>${esc(b.author)}</small>` : ''}` : (b.kind ? `<small>${esc(b.kind)}</small>` : '');
+  $('#lbCap').hidden = !$('#lbCap').innerHTML;
+  lb.showModal();
 });
+$('#lbX').onclick = () => lb.close();
+lb.addEventListener('click', e => { if(e.target === lb) lb.close(); });
+const dlg = $('#dlg');
 $('#dlgX').onclick = () => dlg.close();
-dlg.addEventListener('click', e => { if(e.target === dlg) dlg.close(); });
 
 /* ===== الاقتباسات ===== */
 $('#slides').innerHTML = QUOTES.map((q,i) => `
@@ -558,7 +586,7 @@ function filter(){
   const v = norm(q.value.trim());
   $('#sbox').classList.toggle('has', !!v);
   const hit = el => !v || el.dataset.q.includes(v);
-  let nb=0; document.querySelectorAll('.book').forEach(el => { const h = hit(el) && (!bKind || el.dataset.kind===bKind); el.classList.toggle('hidden', !h || nb >= bShown); if(h) nb++; });
+  let nb=0; cards.forEach(el => { const h = hit(el) && (!bKind || el.dataset.kind===bKind); el.classList.toggle('hidden', !h || nb >= bShown); if(h) nb++; }); layout();
   $('#e-books').style.display = nb ? 'none' : 'block';
   $('#more').classList.toggle('hidden', nb <= bShown);
   vis = []; document.querySelectorAll('.slide').forEach(el => { if(hit(el)) vis.push(+el.dataset.i); });
