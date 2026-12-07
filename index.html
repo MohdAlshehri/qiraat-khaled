@@ -73,17 +73,33 @@ section.part{padding:72px 0 24px}
 .head p{margin:4px 0 0;color:var(--muted);max-width:520px}
 .empty{display:none;padding:28px;border:1.5px dashed #D2C6A8;border-radius:var(--r);text-align:center;color:var(--muted)}
 
-/* books: shelf */
-.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:40px 28px}
-.book{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:12px;text-align:right}
-.book .cv{position:relative;aspect-ratio:3/4;border-radius:6px 10px 10px 6px;overflow:hidden;background:var(--mist);box-shadow:inset 6px 0 10px -6px rgba(0,0,0,.25),0 2px 4px rgba(23,54,93,.12),0 14px 28px -10px rgba(23,54,93,.35);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
-.book .cv img{width:100%;height:100%;object-fit:cover}
-.book .cv::after{content:"";position:absolute;inset:0 auto 0 0;width:10px;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent)}
-.book:hover .cv,.book:focus-visible .cv{transform:translateY(-6px) rotate(-1deg);box-shadow:0 4px 8px rgba(23,54,93,.14),0 24px 40px -12px rgba(23,54,93,.45)}
-.book .base{height:10px;margin-top:-6px;border-radius:0 0 6px 6px;background:var(--navy2);box-shadow:0 6px 10px -4px rgba(23,54,93,.4)}
-.book b{display:block;font-family:Amiri,serif;font-size:19px;line-height:1.5;color:var(--navy)}
-.book small{display:block;font-size:14px;color:var(--muted)}
-.badge{position:absolute;top:10px;right:10px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;line-height:22px}
+/* books: note cards */
+.kinds{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 24px}
+.kinds button{min-height:42px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--navy2);font-size:14px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.kinds button span{font-size:12px;color:var(--gold-ink);background:#F3EAD3;border-radius:999px;padding:0 8px;line-height:20px}
+.kinds button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.kinds button.on span{background:rgba(255,255,255,.16);color:var(--gold)}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:24px}
+.book{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-align:right;box-shadow:var(--shadow);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.book:hover,.book:focus-visible{transform:translateY(-4px);box-shadow:0 2px 4px rgba(23,54,93,.08),0 18px 36px -12px rgba(23,54,93,.28)}
+.book:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.book .cv{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--navy2)}
+.book .cv .bg{position:absolute;inset:-20px;background-size:cover;background-position:center;filter:blur(18px) brightness(.75);transform:scale(1.1)}
+.book .cv img{position:relative;width:100%;height:100%;object-fit:contain;transition:transform .4s}
+.book:hover .cv img{transform:scale(1.03)}
+.book .kind{position:absolute;bottom:12px;right:12px;background:rgba(247,243,232,.95);color:var(--navy);font-size:12.5px;font-weight:600;padding:2px 12px;border-radius:999px;line-height:24px}
+.book .bd{padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.book b{display:block;font-family:Amiri,serif;font-size:21px;line-height:1.5;color:var(--navy)}
+.book small{display:block;font-size:14px;color:var(--muted);margin-top:-6px}
+.book .ex{font-family:Amiri,serif;font-size:17.5px;line-height:1.9;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line;margin:2px 0 0}
+.book .ft{margin-top:auto;padding-top:10px;border-top:1px solid #F0E8DA;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+.book .ft em{font-style:normal;color:var(--gold-ink);font-weight:600;white-space:nowrap}
+.more{display:flex;justify-content:center;margin-top:28px}
+.more button{min-height:48px;padding:0 28px;border-radius:14px;border:1px solid var(--navy);background:transparent;color:var(--navy);font-size:15px;font-weight:600;cursor:pointer}
+.more button:hover{background:var(--navy);color:#fff}
+.dlg .cv.wide{grid-column:1/-1;max-width:none;background:var(--navy2);border-radius:12px}
+.dlg .cv img{width:100%;max-height:60vh;object-fit:contain}
+.badge{position:absolute;top:12px;right:12px;z-index:1;background:var(--gold);color:var(--navy);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;line-height:22px}
 
 /* quotes: stage */
 .stage{position:relative;background:var(--navy);color:#fff;border-radius:28px;padding:clamp(28px,6vw,64px);overflow:hidden;min-height:340px;touch-action:pan-y}
@@ -167,7 +183,6 @@ footer a{color:var(--gold)}
 }
 @media (max-width:420px){
   .wrap{padding:0 16px}
-  .shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 18px}
   .brand small{display:none}
   .journal{padding-right:26px}
   .note{padding:18px 18px 14px}
@@ -242,9 +257,11 @@ footer a{color:var(--gold)}
 <section class="part" id="books">
   <div class="wrap">
     <div class="head">
-      <div><h2>كتب <span class="num" data-count="books"></span></h2><p>اضغط على أي كتاب لقراءة التعريف به.</p></div>
+      <div><h2>كتب <span class="num" data-count="books"></span></h2><p>كتب علّق عليها الأستاذ خالد: تعريف وقراءة، واقتباسات، وما وصل لمكتبته. اضغط على البطاقة لقراءة التعليق كاملاً.</p></div>
     </div>
+    <div class="kinds" id="kinds" role="group" aria-label="تصفية الكتب"></div>
     <div class="shelf" id="shelf"></div>
+    <div class="more" id="more"><button type="button">عرض المزيد</button></div>
     <div class="empty" id="e-books">لا توجد كتب تطابق البحث.</div>
   </div>
 </section>
@@ -307,10 +324,13 @@ const SITE = { name:'خالد الواصل', handle:'khaledalwasel', url:locatio
 const BOOKS = [
   { id:'2121951147783229671', title:'ذكريات عمر أكلته الحروف', author:'نجيب المانع', cover:'images/book-1.jpg',
     text:'(منذأن عرفت كلمة كتاب وأنا أرغب في الانتماء إليه بوصفه وطنا، إما:\nعن طريق إضافة كتب إليه من جانبي الشخصي\nوإما عن طريق العمل على إشاعة الكتاب الذي يكتبه غيري\nأي أن أكون مساهما في عملية نشر الكتاب)',
-    note:'كلمة جميلة في حب هذا الهدف ونشره', cat:'سير وذكريات' },
+    note:'كلمة جميلة في حب هذا الهدف ونشره', cat:'سير وذكريات', kind:'اقتباس وتعليق' },
   { id:'2117863822601945465', title:'رفاهية الروح', author:'خالد المنيف', cover:'images/book-2.jpg',
     text:'يقدم المؤلف ٣٠٠قاعدة تهدف إلى تحسين جودة الحياة وتحقيق السلام النفسي وراحة البال،\nويتناول مجموعة من الأفكارالتي تساعد الإنسان على فهم نفسه والتعامل مع تحديات الحياة بحكمة،\nويؤكد أن السعادة ليست مرتبطة بكثرة الممتلكات وإنما بقدرة الفرد على الاستمتاع بالحياة والرضا بمالديه•',
-    note:'', cat:'جودة الحياة' }
+    note:'', cat:'جودة الحياة', kind:'تعريف وقراءة' },
+  { id:'', date:'', title:'مؤلفات الشيخ محمد بن عبدالوهاب', author:'الشيخ محمد بن عبدالوهاب', cover:'images/book-3.jpg', wide:true,
+    text:'بحمدالله وفضله\nوصلني ضيف كريم ثقيل\n(مؤلفات الشيخ :\nمحمد بن عبدالوهاب )\nلمكتبتي من مصر الحبيبة\nوقد يكون نادر الوجود\nمن هذا الحساب\n@hsyn05204055516\nأخ فاضل محترم\nجميل التعامل',
+    note:'', cat:'تراث وعقيدة', kind:'وصل لمكتبتي' }
 ];
 
 const QUOTES = [
@@ -357,24 +377,36 @@ const counts = { books:BOOKS.length, quotes:real(QUOTES), thoughts:real(THOUGHTS
 document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count]; });
 
 /* ===== الكتب ===== */
-const newest = Math.max(...BOOKS.map(b => +dOf(b)));
-$('#shelf').innerHTML = BOOKS.map((b,i) => `
-  <button class="book" data-i="${i}" data-q="${esc(norm(b.title+' '+b.author+' '+b.text+' '+b.note+' '+b.cat))}">
-    <span class="cv"><img src="${b.cover}" alt="غلاف ${esc(b.title)}" loading="lazy">${+dOf(b)===newest ? '<span class="badge">جديد</span>' : ''}</span>
-    <span class="base" aria-hidden="true"></span>
-    <span><b>${esc(b.title)}</b><small>${esc(b.author)}</small></span>
-  </button>`).join('');
+const PAGE = 24;
+let bKind = '', bShown = PAGE;
+const BORDER = BOOKS.map((b,i) => i).sort((a,b) => (dOf(BOOKS[b])||0) - (dOf(BOOKS[a])||0));
+const newest = Math.max(...BOOKS.map(b => +dOf(b) || 0));
+$('#shelf').innerHTML = BORDER.map(i => { const b = BOOKS[i]; const d = dOf(b); return `
+  <button class="book" data-i="${i}" data-kind="${esc(b.kind||'')}" data-q="${esc(norm(b.title+' '+b.author+' '+b.text+' '+b.note+' '+b.cat+' '+(b.kind||'')))}">
+    <span class="cv"><span class="bg" style="background-image:url('${b.cover}')" aria-hidden="true"></span><img src="${b.cover}" alt="${esc(b.title)}" loading="lazy">${d && +d===newest ? '<span class="badge">جديد</span>' : ''}${b.kind ? `<span class="kind">${esc(b.kind)}</span>` : ''}</span>
+    <span class="bd">
+      <b>${esc(b.title)}</b><small>${esc(b.author)}</small>
+      <span class="ex">${esc(b.text)}</span>
+      <span class="ft"><span>${d ? greg.format(d) : ''}</span><em>اقرأ التعليق ←</em></span>
+    </span>
+  </button>`; }).join('');
+const kindList = [...new Set(BOOKS.map(b => b.kind).filter(Boolean))];
+$('#kinds').innerHTML = `<button type="button" class="on" data-k="">الكل <span>${BOOKS.length}</span></button>` +
+  kindList.map(k => `<button type="button" data-k="${esc(k)}">${esc(k)} <span>${BOOKS.filter(b => b.kind===k).length}</span></button>`).join('');
+$('#kinds').onclick = e => { const b = e.target.closest('button'); if(!b) return; bKind = b.dataset.k; bShown = PAGE;
+  document.querySelectorAll('#kinds button').forEach(x => x.classList.toggle('on', x === b)); filter(); };
+$('#more button').onclick = () => { bShown += PAGE; filter(); };
 
 const dlg = $('#dlg');
 $('#shelf').addEventListener('click', e => {
   const el = e.target.closest('.book'); if(!el) return;
   const b = BOOKS[+el.dataset.i];
   $('#dlgBody').innerHTML = `
-    <div class="cv"><img src="${b.cover}" alt="غلاف ${esc(b.title)}"></div>
+    <div class="cv${b.wide?' wide':''}"><img src="${b.cover}" alt="${esc(b.title)}"></div>
     <div>
       <h3 id="dlgTitle">${esc(b.title)}</h3>
       <div class="by">${esc(b.author)} <span class="tagx">${esc(b.cat)}</span></div>
-      <p class="txt">${esc(b.text)}</p>
+      <p class="txt">${esc(b.text).replace(/@(\w{1,30})/g, '<a href="https://x.com/$1" target="_blank" rel="noopener" dir="ltr">@$1</a>')}</p>
       ${b.note ? `<p class="mine amiri">${esc(b.note)}</p>` : ''}
       <div class="meta">${both(dOf(b))}</div>
       ${acts('books', +el.dataset.i, b.id)}
@@ -426,15 +458,17 @@ function filter(){
   const v = norm(q.value.trim());
   $('#sbox').classList.toggle('has', !!v);
   const hit = el => !v || el.dataset.q.includes(v);
-  let nb=0; document.querySelectorAll('.book').forEach(el => { const h=hit(el); el.classList.toggle('hidden',!h); nb+=h; });
+  let nb=0; document.querySelectorAll('.book').forEach(el => { const h = hit(el) && (!bKind || el.dataset.kind===bKind); el.classList.toggle('hidden', !h || nb >= bShown); if(h) nb++; });
   $('#e-books').style.display = nb ? 'none' : 'block';
+  $('#more').classList.toggle('hidden', nb <= bShown);
   vis = []; document.querySelectorAll('.slide').forEach(el => { if(hit(el)) vis.push(+el.dataset.i); });
   $('#stage').classList.toggle('hidden', !vis.length); $('#e-quotes').style.display = vis.length ? 'none' : 'block';
   if(vis.length){ document.querySelectorAll('.slide').forEach(s=>s.classList.remove('on')); show(0); }
   let nt=0; document.querySelectorAll('.note').forEach(el => { const h=hit(el); el.classList.toggle('hidden',!h); nt+=h; });
   $('#e-thoughts').style.display = nt ? 'none' : 'block';
 }
-q.addEventListener('input', filter);
+q.addEventListener('input', () => { bShown = PAGE; filter(); });
+filter();
 $('#clr').onclick = () => { q.value=''; filter(); q.focus(); };
 const focusSearch = e => { e && e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>q.focus({preventScroll:true}),350); };
 $('#goSearch').onclick = focusSearch; $('#bsearch').onclick = focusSearch;
