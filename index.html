@@ -138,11 +138,17 @@ section.part{padding:72px 0 24px}
 .qcard .rm{all:unset;cursor:pointer;align-self:flex-start;font-size:13.5px;font-weight:600;color:var(--gold);border-bottom:1px dashed rgba(217,185,120,.6)}
 .qcard .rm[hidden]{display:none}
 .qcard .qn{position:relative;margin:0;font-family:Amiri,serif;font-size:16px;line-height:1.8;color:#DCE5EF;border-right:3px solid var(--gold);padding-right:12px}
-.qcard .src{position:relative;margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
-.qcard .src img{width:44px;height:58px;object-fit:cover;border-radius:5px;box-shadow:0 6px 14px rgba(0,0,0,.3);flex:none}
-.qcard .src div{flex:1;min-width:0}
-.qcard .src b{display:block;font-family:Amiri,serif;font-size:17.5px;line-height:1.4;color:var(--gold)}
-.qcard .src small{display:block;font-size:12.5px;color:#AFC0D6}
+.qcard .src{position:relative;margin-top:auto;display:flex;align-items:stretch;gap:14px;padding-top:16px;border-top:1px solid rgba(255,255,255,.14)}
+.qcard .qcv{all:unset;flex:none;width:92px;height:122px;border-radius:8px;overflow:hidden;cursor:zoom-in;box-shadow:0 10px 22px rgba(0,0,0,.35);transition:transform .3s}
+.qcard .qcv:hover{transform:scale(1.04) rotate(-1deg)}
+.qcard .qcv:focus-visible{outline:3px solid var(--gold)}
+.qcard .qcv img{width:100%;height:100%;object-fit:cover;display:block}
+.qcard.feat .qcv{width:116px;height:154px}
+.qcard .src .si{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.qcard .src .si .ic{margin-top:auto;padding-top:10px}
+.qcard .src b{display:block;font-family:Amiri,serif;font-size:19px;line-height:1.4;color:var(--gold)}
+.qcard .src small{display:block;font-size:13px;color:#AFC0D6}
+.qcard .src em{font-style:normal;font-size:12px;color:#8FA3BE}
 .qcard .ic{display:flex;gap:6px}
 .qcard .ic button,.qcard .ic a{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;text-decoration:none}
 .qcard .ic button:hover,.qcard .ic a:hover{border-color:var(--gold);background:rgba(255,255,255,.12)}
@@ -558,17 +564,19 @@ const qcards = QUOTES.map((q,i) => { const x = xUrl(q.id);
     <blockquote>${esc(clean(q.text))}</blockquote><button type="button" class="rm" hidden>اقرأ المزيد</button>
     ${q.note ? `<p class="qn">${esc(clean(q.note))}</p>` : ''}
     <div class="src">
-      ${q.cover ? `<img src="${q.cover}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
-      <div>${q.book ? `<b>${esc(q.book)}</b>` : ''}${q.author ? `<small>${esc(q.author)}</small>` : ''}</div>
+      ${q.cover ? `<button type="button" class="qcv" data-qz="${i}" aria-label="تكبير صورة ${esc(q.book||'الكتاب')}"><img src="${med(q.cover)}" alt="${esc(q.book||'')}" loading="lazy" referrerpolicy="no-referrer"></button>` : ''}
+      <div class="si"><em>من كتاب</em>${q.book ? `<b>${esc(q.book)}</b>` : ''}${q.author ? `<small>${esc(q.author)}</small>` : ''}
       <div class="ic">
         <button type="button" data-a="copy" data-k="quotes" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
         <button type="button" class="gold" data-a="card" data-k="quotes" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
         ${x ? `<a href="${x}" target="_blank" rel="noopener" aria-label="عرض على X" title="عرض على X">${IC.x}</a>` : ''}
-      </div>
+      </div></div>
     </div>`;
   $('#qgrid').appendChild(el); return el; });
 function qcheck(){ requestAnimationFrame(() => qcards.forEach(c => { const t = c.querySelector('blockquote'), m = c.querySelector('.rm'); if(!c.classList.contains('open')) m.hidden = t.scrollHeight <= t.clientHeight + 2; })); }
-$('#qgrid').addEventListener('click', e => { const m = e.target.closest('.rm'); if(!m) return; const o = m.closest('.qcard').classList.toggle('open'); m.textContent = o ? 'إخفاء' : 'اقرأ المزيد'; });
+$('#qgrid').addEventListener('click', e => { const z = e.target.closest('[data-qz]'); if(z){ const q = QUOTES[+z.dataset.qz];
+  $('#lbImg').src = q.coverL || q.cover; $('#lbImg').alt = q.book || ''; $('#lbCap').innerHTML = q.book ? `${esc(q.book)}${q.author ? `<small>${esc(q.author)}</small>` : ''}` : ''; $('#lbCap').hidden = !q.book; lb.showModal(); return; }
+  const m = e.target.closest('.rm'); if(!m) return; const o = m.closest('.qcard').classList.toggle('open'); m.textContent = o ? 'إخفاء' : 'اقرأ المزيد'; });
 addEventListener('resize', () => { clearTimeout(qcheck.t); qcheck.t = setTimeout(qcheck, 150); });
 if(document.fonts) document.fonts.ready.then(qcheck); qcheck();
 
