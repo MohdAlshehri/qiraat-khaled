@@ -129,6 +129,11 @@ section.part{padding:72px 0 24px}
 /* typography for all card texts */
 .book .tx,.qcard blockquote,.book .nt,.qcard .qn,.note p{text-align:justify;text-align-last:right;text-justify:inter-word;word-spacing:.02em;hyphens:none}
 /* quotes: grid */
+.soon{display:none;position:relative;overflow:hidden;text-align:center;background:var(--navy);color:#fff;border-radius:20px;padding:44px 24px 40px}
+.soon span{display:block;font-size:110px;line-height:.6;color:var(--gold);opacity:.5;height:46px}
+.soon b{display:block;font-family:Amiri,serif;font-size:32px;color:var(--gold);margin-top:8px}
+.soon p{margin:6px 0 0;color:#C9D5E6}
+.soon.on{display:block}
 .qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
 .qcard{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px 16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
 .qcard:nth-child(3n+2){background:#1F4470}
@@ -313,6 +318,7 @@ footer a{color:var(--gold)}
       <div><h2>اقتباسات <span class="num" data-count="quotes"></span></h2><p>عبارات انتقاها الأستاذ خالد من الكتب التي قرأها، وشارك أي اقتباس صورةً في حالة الواتس.</p></div>
     </div>
     <div class="qgrid" id="qgrid"></div>
+    <div class="soon" id="q-soon"><span class="amiri">”</span><b>قريباً</b><p>اقتباسات يختارها الأستاذ خالد من الكتب التي قرأها.</p></div>
     <div class="empty" id="e-quotes">لا توجد اقتباسات تطابق البحث.</div>
   </div>
 </section>
@@ -456,11 +462,9 @@ const BOOKS = [
   {"id": "1844847547099050162", "text": "قام المؤلف برحلة لنا عبر الكتب،\nاختار منها ١٣٠ كتابا\nيعطينا تعريف مبسط للكتاب وأبرز محتوياته\nبأسلوب سهل مبسط،\nجمال هذه الرحلة بتنوعها،\n\nكتاب خفيف فيه التنويع الذي يبعد الملل عن القارىء٠", "kind": "تعريف وقراءة", "title": "صرير الأقلام", "cover": "https://pbs.twimg.com/media/GZo3D6gWoAUt3ZO?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/GZo3D6gWoAUt3ZO?format=jpg&name=large"}
 ];
 
-const QUOTES = BOOKS.map(b => {
-  const t = String(b.text||'').trim(); if(t[0] !== '(') return null;
-  const m = t.match(/^\(([\s\S]+?)\)\s*(?:\n|$)([\s\S]*)$/); if(!m || m[1].trim().length < 40) return null;
-  return { id:b.id, text:m[1].trim(), note:(m[2]||'').trim() || b.note || '', book:b.title||'', author:b.author||'', cover:b.cover, coverL:b.coverL };
-}).filter(Boolean);
+/* الاقتباسات يرسلها الأستاذ خالد، وتُضاف هنا بهذا الشكل:
+   { id:'رقم التغريدة إن وُجدت', text:'نص الاقتباس', note:'تعليقه (اختياري)', book:'اسم الكتاب', author:'المؤلف', cover:'رابط صورة الكتاب' } */
+const QUOTES = [];
 
 const THOUGHTS = [
   { id:'2121951147783229671', text:'كلمة جميلة في حب هذا الهدف ونشره', ref:'تعليقاً على: ذكريات عمر أكلته الحروف' },
@@ -497,7 +501,8 @@ function acts(kind, i, id, onDark){
 $('#today').textContent = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura',{weekday:'long',timeZone:'Asia/Riyadh'}).format(new Date()) + ' ' + both(new Date());
 const real = a => a.filter(o => !o.sample).length;
 const counts = { books:BOOKS.length, quotes:real(QUOTES), thoughts:real(THOUGHTS) };
-document.querySelectorAll('[data-count]').forEach(el => { el.textContent = counts[el.dataset.count]; });
+document.querySelectorAll('[data-count]').forEach(el => { const n = counts[el.dataset.count]; if(n){ el.textContent = n; } else if(el.tagName === 'I'){ el.textContent = 'قريباً'; el.style.fontSize = '18px'; } else { el.hidden = true; } });
+if(!QUOTES.length) $('#q-soon').classList.add('on');
 
 /* ===== الكتب ===== */
 const AR = 'ء-ي';
@@ -615,7 +620,7 @@ function filter(){
   $('#e-books').style.display = nb ? 'none' : 'block';
   $('#more').classList.toggle('hidden', nb <= bShown);
   let nq=0; qcards.forEach(el => { const h = hit(el); el.classList.toggle('hidden', !h); nq+=h; });
-  $('#e-quotes').style.display = nq ? 'none' : 'block'; qcheck();
+  $('#e-quotes').style.display = (nq || !QUOTES.length) ? 'none' : 'block'; qcheck();
   let nt=0; document.querySelectorAll('.note').forEach(el => { const h=hit(el); el.classList.toggle('hidden',!h); nt+=h; });
   $('#e-thoughts').style.display = nt ? 'none' : 'block';
 }
