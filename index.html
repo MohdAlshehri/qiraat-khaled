@@ -126,27 +126,32 @@ section.part{padding:72px 0 24px}
 .more button:hover{background:var(--navy);color:#fff}
 .badge{position:absolute;top:12px;right:12px;z-index:1;background:var(--gold);color:var(--navy);font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;line-height:22px}
 
-/* quotes: stage */
-.stage{position:relative;background:var(--navy);color:#fff;border-radius:28px;padding:clamp(28px,6vw,64px);overflow:hidden;min-height:340px;touch-action:pan-y}
-.stage::before{content:"”";position:absolute;top:-40px;left:24px;font-family:Amiri,serif;font-size:260px;line-height:1;color:var(--gold);opacity:.16;pointer-events:none}
-.stage::after{content:"";position:absolute;inset:auto -80px -120px auto;width:300px;height:300px;border-radius:50%;border:1px solid rgba(217,185,120,.25);pointer-events:none}
-.slide{display:none;position:relative;z-index:1;animation:fade .45s ease}
-.slide.on{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.slide blockquote{margin:0;font-family:Amiri,serif;font-size:clamp(22px,3.4vw,34px);line-height:1.95;white-space:pre-line;max-width:900px}
-.slide .src{margin-top:22px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.slide .src img{width:46px;height:62px;object-fit:cover;border-radius:4px;box-shadow:0 6px 14px rgba(0,0,0,.3)}
-.slide .src b{display:block;color:var(--gold);font-family:Amiri,serif;font-size:20px;line-height:1.5}
-.slide .src small{color:#C9D5E6;font-size:14px}
-.slide.sample blockquote{color:#AFC0D6}
-.stage-nav{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
-.dots{display:flex;gap:8px}
-.dots button{width:10px;height:10px;border-radius:999px;border:0;background:rgba(255,255,255,.3);cursor:pointer;padding:0;transition:width .3s,background .3s}
-.dots button.on{width:28px;background:var(--gold)}
-.arrows{display:flex;gap:8px}
-.arrows button{width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
-.arrows button:hover{background:rgba(255,255,255,.1);border-color:var(--gold)}
-
+/* quotes: grid */
+.qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+.qcard{position:relative;display:flex;flex-direction:column;gap:14px;background:var(--navy);color:#fff;border-radius:20px;padding:26px 24px 16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.qcard:nth-child(3n+2){background:#1F4470}
+.qcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -16px rgba(23,54,93,.45)}
+.qcard::before{content:"”";position:absolute;top:-30px;left:14px;font-family:Amiri,serif;font-size:170px;line-height:1;color:var(--gold);opacity:.18;pointer-events:none}
+.qcard::after{content:"";position:absolute;inset:auto -70px -90px auto;width:200px;height:200px;border-radius:50%;border:1px solid rgba(217,185,120,.2);pointer-events:none}
+.qcard blockquote{position:relative;margin:0;font-family:Amiri,serif;font-size:19px;line-height:1.9;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:7;overflow:hidden}
+.qcard.open blockquote{-webkit-line-clamp:unset;display:block}
+.qcard .rm{all:unset;cursor:pointer;align-self:flex-start;font-size:13.5px;font-weight:600;color:var(--gold);border-bottom:1px dashed rgba(217,185,120,.6)}
+.qcard .rm[hidden]{display:none}
+.qcard .qn{position:relative;margin:0;font-family:Amiri,serif;font-size:16px;line-height:1.8;color:#DCE5EF;border-right:3px solid var(--gold);padding-right:12px}
+.qcard .src{position:relative;margin-top:auto;display:flex;align-items:center;gap:12px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.qcard .src img{width:44px;height:58px;object-fit:cover;border-radius:5px;box-shadow:0 6px 14px rgba(0,0,0,.3);flex:none}
+.qcard .src div{flex:1;min-width:0}
+.qcard .src b{display:block;font-family:Amiri,serif;font-size:17.5px;line-height:1.4;color:var(--gold)}
+.qcard .src small{display:block;font-size:12.5px;color:#AFC0D6}
+.qcard .ic{display:flex;gap:6px}
+.qcard .ic button,.qcard .ic a{width:36px;height:36px;border-radius:10px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.qcard .ic button:hover,.qcard .ic a:hover{border-color:var(--gold);background:rgba(255,255,255,.12)}
+.qcard .ic .gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.qcard.feat{grid-column:span 2;padding:34px 36px 18px}
+.qcard.feat blockquote{font-size:24px;-webkit-line-clamp:6}
+.qcard.hidden{display:none}
+@media (max-width:1020px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.qgrid{grid-template-columns:1fr;gap:18px}.qcard.feat{grid-column:auto;padding:26px 22px 16px}.qcard.feat blockquote{font-size:21px}}
 /* actions */
 .acts{display:flex;gap:8px;flex-wrap:wrap}
 .act{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--navy);font-size:14px;font-weight:500;cursor:pointer;text-decoration:none}
@@ -294,18 +299,9 @@ footer a{color:var(--gold)}
 <section class="part" id="quotes">
   <div class="wrap">
     <div class="head">
-      <div><h2>اقتباسات <span class="num" data-count="quotes"></span></h2><p>اسحب يميناً ويساراً للتنقل، وشارك أي اقتباس صورةً في حالة الواتس.</p></div>
+      <div><h2>اقتباسات <span class="num" data-count="quotes"></span></h2><p>عبارات انتقاها الأستاذ خالد من الكتب التي قرأها، وشارك أي اقتباس صورةً في حالة الواتس.</p></div>
     </div>
-    <div class="stage" id="stage" aria-roledescription="عرض متتابع" aria-label="الاقتباسات">
-      <div id="slides"></div>
-      <div class="stage-nav">
-        <div class="dots" id="dots" role="tablist" aria-label="اختيار اقتباس"></div>
-        <div class="arrows">
-          <button id="prev" aria-label="الاقتباس السابق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
-          <button id="next" aria-label="الاقتباس التالي"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
-        </div>
-      </div>
-    </div>
+    <div class="qgrid" id="qgrid"></div>
     <div class="empty" id="e-quotes">لا توجد اقتباسات تطابق البحث.</div>
   </div>
 </section>
@@ -449,11 +445,11 @@ const BOOKS = [
   {"id": "1844847547099050162", "text": "قام المؤلف برحلة لنا عبر الكتب،\nاختار منها ١٣٠ كتابا\nيعطينا تعريف مبسط للكتاب وأبرز محتوياته\nبأسلوب سهل مبسط،\nجمال هذه الرحلة بتنوعها،\n\nكتاب خفيف فيه التنويع الذي يبعد الملل عن القارىء٠", "kind": "تعريف وقراءة", "title": "صرير الأقلام", "cover": "https://pbs.twimg.com/media/GZo3D6gWoAUt3ZO?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/GZo3D6gWoAUt3ZO?format=jpg&name=large"}
 ];
 
-const QUOTES = [
-  { id:'2121951147783229671', text:'منذأن عرفت كلمة كتاب وأنا أرغب في الانتماء إليه بوصفه وطنا، إما:\nعن طريق إضافة كتب إليه من جانبي الشخصي\nوإما عن طريق العمل على إشاعة الكتاب الذي يكتبه غيري\nأي أن أكون مساهما في عملية نشر الكتاب',
-    book:'ذكريات عمر أكلته الحروف', author:'نجيب المانع', cover:'images/book-1.jpg' },
-  { id:'s1', sample:true, text:'[هنا يظهر اقتباس آخر من اقتباسات الأستاذ خالد]', book:'[اسم الكتاب]', author:'[المؤلف]' }
-];
+const QUOTES = BOOKS.map(b => {
+  const t = String(b.text||'').trim(); if(t[0] !== '(') return null;
+  const m = t.match(/^\(([\s\S]+?)\)\s*(?:\n|$)([\s\S]*)$/); if(!m || m[1].trim().length < 40) return null;
+  return { id:b.id, text:m[1].trim(), note:(m[2]||'').trim() || b.note || '', book:b.title||'', author:b.author||'', cover:b.cover, coverL:b.coverL };
+}).filter(Boolean);
 
 const THOUGHTS = [
   { id:'2121951147783229671', text:'كلمة جميلة في حب هذا الهدف ونشره', ref:'تعليقاً على: ذكريات عمر أكلته الحروف' },
@@ -556,29 +552,25 @@ const dlg = $('#dlg');
 $('#dlgX').onclick = () => dlg.close();
 
 /* ===== الاقتباسات ===== */
-$('#slides').innerHTML = QUOTES.map((q,i) => `
-  <div class="slide${q.sample?' sample':''}" data-i="${i}" data-q="${esc(norm(q.text+' '+q.book+' '+q.author))}" role="group" aria-label="اقتباس ${i+1}">
-    <blockquote>${esc(q.text)}</blockquote>
+const qcards = QUOTES.map((q,i) => { const x = xUrl(q.id);
+  const el = document.createElement('article'); el.className = 'qcard' + (i===0 ? ' feat' : ''); el.dataset.q = norm([q.text,q.note,q.book,q.author].join(' '));
+  el.innerHTML = `
+    <blockquote>${esc(clean(q.text))}</blockquote><button type="button" class="rm" hidden>اقرأ المزيد</button>
+    ${q.note ? `<p class="qn">${esc(clean(q.note))}</p>` : ''}
     <div class="src">
-      ${q.cover ? `<img src="${q.cover}" alt="">` : ''}
-      <div><b>${esc(q.book)}</b><small>${esc(q.author)}${dOf(q) ? ' • ' + greg.format(dOf(q)) : ''}</small></div>
-    </div>
-    <div style="margin-top:24px">${q.sample ? '' : acts('quotes', i, q.id)}</div>
-  </div>`).join('');
-let cur = 0, vis = QUOTES.map((_,i)=>i);
-function show(n){
-  if(!vis.length) return;
-  cur = (n + vis.length) % vis.length;
-  document.querySelectorAll('.slide').forEach(s => s.classList.toggle('on', +s.dataset.i === vis[cur]));
-  $('#dots').innerHTML = vis.map((_,k) => `<button role="tab" aria-label="اقتباس ${k+1}" aria-selected="${k===cur}" class="${k===cur?'on':''}" data-k="${k}"></button>`).join('');
-}
-$('#dots').onclick = e => { const b = e.target.closest('button'); if(b) show(+b.dataset.k); };
-$('#next').onclick = () => show(cur + 1);
-$('#prev').onclick = () => show(cur - 1);
-let sx = null;
-$('#stage').addEventListener('touchstart', e => sx = e.touches[0].clientX, {passive:true});
-$('#stage').addEventListener('touchend', e => { if(sx===null) return; const dx = e.changedTouches[0].clientX - sx; if(Math.abs(dx) > 50) show(cur + (dx < 0 ? -1 : 1)); sx = null; });
-show(0);
+      ${q.cover ? `<img src="${q.cover}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">` : ''}
+      <div>${q.book ? `<b>${esc(q.book)}</b>` : ''}${q.author ? `<small>${esc(q.author)}</small>` : ''}</div>
+      <div class="ic">
+        <button type="button" data-a="copy" data-k="quotes" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
+        <button type="button" class="gold" data-a="card" data-k="quotes" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
+        ${x ? `<a href="${x}" target="_blank" rel="noopener" aria-label="عرض على X" title="عرض على X">${IC.x}</a>` : ''}
+      </div>
+    </div>`;
+  $('#qgrid').appendChild(el); return el; });
+function qcheck(){ requestAnimationFrame(() => qcards.forEach(c => { const t = c.querySelector('blockquote'), m = c.querySelector('.rm'); if(!c.classList.contains('open')) m.hidden = t.scrollHeight <= t.clientHeight + 2; })); }
+$('#qgrid').addEventListener('click', e => { const m = e.target.closest('.rm'); if(!m) return; const o = m.closest('.qcard').classList.toggle('open'); m.textContent = o ? 'إخفاء' : 'اقرأ المزيد'; });
+addEventListener('resize', () => { clearTimeout(qcheck.t); qcheck.t = setTimeout(qcheck, 150); });
+if(document.fonts) document.fonts.ready.then(qcheck); qcheck();
 
 /* ===== الخواطر ===== */
 const TH = THOUGHTS.slice().sort((a,b) => dOf(b) - dOf(a));
@@ -600,9 +592,8 @@ function filter(){
   let nb=0; cards.forEach(el => { const h = hit(el) && (!bKind || el.dataset.kind===bKind); el.classList.toggle('hidden', !h || nb >= bShown); if(h) nb++; }); layout();
   $('#e-books').style.display = nb ? 'none' : 'block';
   $('#more').classList.toggle('hidden', nb <= bShown);
-  vis = []; document.querySelectorAll('.slide').forEach(el => { if(hit(el)) vis.push(+el.dataset.i); });
-  $('#stage').classList.toggle('hidden', !vis.length); $('#e-quotes').style.display = vis.length ? 'none' : 'block';
-  if(vis.length){ document.querySelectorAll('.slide').forEach(s=>s.classList.remove('on')); show(0); }
+  let nq=0; qcards.forEach(el => { const h = hit(el); el.classList.toggle('hidden', !h); nq+=h; });
+  $('#e-quotes').style.display = nq ? 'none' : 'block'; qcheck();
   let nt=0; document.querySelectorAll('.note').forEach(el => { const h=hit(el); el.classList.toggle('hidden',!h); nt+=h; });
   $('#e-thoughts').style.display = nt ? 'none' : 'block';
 }
