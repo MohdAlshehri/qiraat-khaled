@@ -940,7 +940,6 @@ $('#more button').onclick = () => { bShown += PAGE; filter(); };
 
 const lb = $('#lb');
 function lbSet(u){ const im = $('#lbImg'); lb.classList.add('loading'); im.onload = im.onerror = () => lb.classList.remove('loading'); im.removeAttribute('src'); im.src = u; if(im.complete && im.naturalWidth) lb.classList.remove('loading'); }
-lb.addEventListener('close', () => { $('#lbImg').removeAttribute('src'); });
 $('#shelf').addEventListener('click', e => {
   const z = e.target.closest('[data-zoom]'); if(!z) return;
   const b = BOOKS[+z.dataset.zoom];
