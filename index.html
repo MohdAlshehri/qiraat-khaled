@@ -315,9 +315,6 @@ footer a{color:var(--gold)}
       <a href="#quotes" data-s="quotes">اقتباسات <span class="n" data-count="quotes"></span></a>
       <a href="#thoughts" data-s="thoughts">خواطر <span class="n" data-count="thoughts"></span></a>
     </nav>
-    <button class="iconbtn" id="goSearch" aria-label="بحث">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    </button>
   </div>
 </header>
 
@@ -1061,7 +1058,7 @@ q.addEventListener('input', () => { bShown = PAGE; qShown = 12; tShown = 12; fil
 filter();
 $('#clr').onclick = () => { q.value=''; filter(); q.focus(); };
 const focusSearch = e => { e && e.preventDefault(); scrollTo({top:0,behavior:'smooth'}); setTimeout(()=>q.focus({preventScroll:true}),350); };
-$('#goSearch').onclick = focusSearch; $('#bsearch').onclick = focusSearch;
+$('#bsearch').onclick = focusSearch;
 
 /* ===== تمييز القسم الحالي ===== */
 const navs = document.querySelectorAll('[data-s]');
