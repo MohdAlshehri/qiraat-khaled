@@ -267,6 +267,9 @@ footer a{color:var(--gold)}
 .qsrc-none{font-family:Amiri,serif;font-size:16px;color:#AFC0D6}
 @media (max-width:1020px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.tgrid{grid-template-columns:1fr;gap:18px}.tcard .tx{font-size:18px}}
+.lb.loading img{opacity:0}
+.lb.loading::after{content:"";position:fixed;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid rgba(217,185,120,.3);border-top-color:var(--gold);animation:lbspin .8s linear infinite}
+@keyframes lbspin{to{transform:rotate(360deg)}}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -936,10 +939,12 @@ $('#kinds').onclick = e => { const b = e.target.closest('button'); if(!b) return
 $('#more button').onclick = () => { bShown += PAGE; filter(); };
 
 const lb = $('#lb');
+function lbSet(u){ const im = $('#lbImg'); lb.classList.add('loading'); im.onload = im.onerror = () => lb.classList.remove('loading'); im.removeAttribute('src'); im.src = u; if(im.complete && im.naturalWidth) lb.classList.remove('loading'); }
+lb.addEventListener('close', () => { $('#lbImg').removeAttribute('src'); });
 $('#shelf').addEventListener('click', e => {
   const z = e.target.closest('[data-zoom]'); if(!z) return;
   const b = BOOKS[+z.dataset.zoom];
-  $('#lbImg').src = b.coverL || b.cover; $('#lbImg').style.rotate = b.rot ? b.rot+'deg' : ''; $('#lbImg').alt = b.title || '';
+  lbSet(b.coverL || b.cover); $('#lbImg').style.rotate = b.rot ? b.rot+'deg' : ''; $('#lbImg').alt = b.title || '';
   $('#lbCap').innerHTML = b.title ? `${esc(b.title)}${b.author ? `<small>${esc(b.author)}</small>` : ''}` : (b.kind ? `<small>${esc(b.kind)}</small>` : '');
   $('#lbCap').hidden = !$('#lbCap').innerHTML;
   lb.showModal();
@@ -967,7 +972,7 @@ const qcards = QUOTES.map((q,i) => { const x = xUrl(q.id);
   $('#qgrid').appendChild(el); return el; });
 function qcheck(){ requestAnimationFrame(() => qcards.forEach(c => { const t = c.querySelector('blockquote'), m = c.querySelector('.rm'); if(!c.classList.contains('open')) m.hidden = t.scrollHeight <= t.clientHeight + 2; })); }
 $('#qgrid').addEventListener('click', e => { const z = e.target.closest('[data-qz]'); if(z){ const q = QUOTES[+z.dataset.qz];
-  $('#lbImg').src = q.coverL || q.cover; $('#lbImg').style.rotate = q.rot ? q.rot+'deg' : ''; $('#lbImg').alt = q.book || ''; $('#lbCap').innerHTML = q.book ? `${esc(q.book)}${q.author ? `<small>${esc(q.author)}</small>` : ''}` : ''; $('#lbCap').hidden = !q.book; lb.showModal(); return; }
+  lbSet(q.coverL || q.cover); $('#lbImg').style.rotate = q.rot ? q.rot+'deg' : ''; $('#lbImg').alt = q.book || ''; $('#lbCap').innerHTML = q.book ? `${esc(q.book)}${q.author ? `<small>${esc(q.author)}</small>` : ''}` : ''; $('#lbCap').hidden = !q.book; lb.showModal(); return; }
   const m = e.target.closest('.rm'); if(!m) return; const o = m.closest('.qcard').classList.toggle('open'); m.textContent = o ? 'إخفاء' : 'اقرأ المزيد'; });
 addEventListener('resize', () => { clearTimeout(qcheck.t); qcheck.t = setTimeout(qcheck, 150); });
 if(document.fonts) document.fonts.ready.then(qcheck); qcheck();
@@ -988,7 +993,7 @@ const tcards = TH.map(i => { const t = THOUGHTS[i]; const d = dOf(t); const x = 
   $('#journal').appendChild(el); return el; });
 function tcheck(){ requestAnimationFrame(() => tcards.forEach(c => { const t = c.querySelector('.tx'), m = c.querySelector('.rm'); if(t && m && !c.classList.contains('open')) m.hidden = t.scrollHeight <= t.clientHeight + 2; })); }
 $('#journal').addEventListener('click', e => { const z = e.target.closest('[data-tz]'); if(z){ const t = THOUGHTS[+z.dataset.tz];
-  $('#lbImg').src = t.imgL || t.img; $('#lbImg').style.rotate = ''; $('#lbImg').alt = ''; $('#lbCap').innerHTML = ''; $('#lbCap').hidden = true; lb.showModal(); return; }
+  lbSet(t.imgL || t.img); $('#lbImg').style.rotate = ''; $('#lbImg').alt = ''; $('#lbCap').innerHTML = ''; $('#lbCap').hidden = true; lb.showModal(); return; }
   const m = e.target.closest('.rm'); if(!m) return; const o = m.closest('.tcard').classList.toggle('open'); m.textContent = o ? 'إخفاء' : 'اقرأ المزيد'; });
 addEventListener('resize', () => { clearTimeout(tcheck.t); tcheck.t = setTimeout(tcheck, 150); });
 if(document.fonts) document.fonts.ready.then(tcheck);
