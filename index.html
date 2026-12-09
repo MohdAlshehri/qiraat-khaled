@@ -296,13 +296,18 @@ footer a{color:var(--gold)}
 .ksa-tx small{font-size:10.5px;letter-spacing:.14em;color:rgba(220,229,239,.7);text-transform:uppercase}
 .ksa-tx::after{content:"";display:block;margin:7px auto 0;width:56px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#1F8A4C 20%,#1F8A4C 80%,transparent)}
 @media (max-width:860px){
-  .hero::after{width:300px;top:auto;bottom:40px;inset-inline-end:-80px;opacity:.04}
-  .ksa{position:static;flex-direction:row;gap:12px;text-align:right;margin-bottom:18px;padding:8px 14px 8px 18px;border:1px solid rgba(217,185,120,.28);border-radius:999px;background:rgba(255,255,255,.04);width:max-content;max-width:100%;margin-left:auto}
-  .ksa-seal{width:46px;height:46px;flex:0 0 46px;box-shadow:0 0 0 3px rgba(217,185,120,.08)}
-  .ksa-seal::before{inset:4px}
-  .ksa-tx b{font-size:16px}.ksa-tx small{font-size:9px;letter-spacing:.1em}
-  .ksa-tx::after{display:none}
+  .hero::after{width:300px;top:auto;bottom:40px;inset-inline-end:-80px;opacity:.035}
+  .ksa{inset-inline-end:16px;top:26px;gap:8px;width:104px}
+  .ksa-seal{width:80px;height:80px;box-shadow:0 0 0 4px rgba(217,185,120,.06),0 0 0 5px rgba(217,185,120,.26),0 10px 24px rgba(0,0,0,.25)}
+  .ksa-seal::before{inset:5px}
+  .ksa-em{width:70%}
+  .ksa-tx b{font-size:13px;line-height:1.35}
+  .ksa-tx small{display:none}
+  .ksa-tx::after{width:34px;height:2px;margin-top:5px}
 }
+@media (max-width:380px){.ksa{width:92px;inset-inline-end:12px}.ksa-seal{width:70px;height:70px}.ksa-tx b{font-size:12px}}
+.ic .wa,.ft .wa,.act.wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.ic .wa:hover,.ft .wa:hover,.act.wa:hover{background:#1EBE5A!important;border-color:#1EBE5A!important}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -899,12 +904,13 @@ const IC = {
   copy:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>',
   img:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
   x:'<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.2 2.3h3.4l-7.4 8.4 8.7 11.5h-6.8l-5.3-7-6.1 7H1.3l7.9-9L.9 2.3h7l4.8 6.4zm-1.2 17.9h1.9L7.1 4.2h-2z"/></svg>'
+  ,wa:'<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.14 6.43 2.14 11.9c0 1.75.46 3.45 1.33 4.95L2.05 22l5.28-1.38a9.9 9.9 0 0 0 4.71 1.2h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.13-2.9-7A9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.06 0 1.21.88 2.39 1 2.55.13.16 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29z"/></svg>'
 };
 function acts(kind, i, id, onDark){
   const x = xUrl(id);
   return `<div class="acts">
     <button class="act" data-a="copy" data-k="${kind}" data-i="${i}">${IC.copy}نسخ</button>
-    <button class="act gold" data-a="card" data-k="${kind}" data-i="${i}">${IC.img}شاركها في الحالة</button>
+    <button class="act wa" data-a="wa" data-k="${kind}" data-i="${i}">${IC.wa}مشاركة عبر واتساب</button>
     ${x ? `<a class="act" href="${x}" target="_blank" rel="noopener">${IC.x}عرض على X</a>` : ''}
   </div>`;
 }
@@ -947,6 +953,7 @@ let bKind = '', bShown = PAGE;
 const BORDER = BOOKS.map((b,i) => i).sort((a,b) => (!!BOOKS[b].pin - !!BOOKS[a].pin) || ((dOf(BOOKS[b])||0) - (dOf(BOOKS[a])||0)));
 const newest = Math.max(...BOOKS.map(b => +dOf(b) || 0));
 const ICO = {
+  wa:'<svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.14 6.43 2.14 11.9c0 1.75.46 3.45 1.33 4.95L2.05 22l5.28-1.38a9.9 9.9 0 0 0 4.71 1.2h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.13-2.9-7A9.83 9.83 0 0 0 12.04 2zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.13.82.84-3.05-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.26-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.55-3.7 8.24-8.25 8.24zm4.52-6.17c-.25-.12-1.47-.72-1.7-.8-.23-.09-.39-.13-.56.12-.16.25-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.16 0-.43.06-.66.31-.23.25-.86.84-.86 2.06 0 1.21.88 2.39 1 2.55.13.16 1.74 2.66 4.22 3.73.59.25 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.16-.47-.29z"/></svg>',
   copy:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg>',
   share:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg>',
   zoom:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>'
@@ -965,7 +972,7 @@ const cards = BORDER.map(i => { const b = BOOKS[i]; const d = dOf(b); const x = 
         <time title="${d ? both(d) : ''}">${d ? greg.format(d) : ''}</time>
         <div class="ic">
           <button type="button" data-a="copy" data-k="books" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
-          <button type="button" class="gold" data-a="card" data-k="books" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
+          <button type="button" class="wa" data-a="wa" data-k="books" data-i="${i}" aria-label="مشاركة عبر واتساب" title="مشاركة عبر واتساب">${ICO.wa}</button>
           ${x ? `<a href="${x}" target="_blank" rel="noopener" aria-label="عرض على X" title="عرض على X">${IC.x}</a>` : ''}
         </div>
       </div>
@@ -1014,7 +1021,7 @@ const qcards = QUOTES.map((q,i) => { const x = xUrl(q.id);
       <div class="si">${q.book ? `<em>من كتاب</em><b>${esc(q.book)}</b>` : `<em>اقتباس</em><span class="qsrc-none">من قراءاتي</span>`}${q.author ? `<small>${esc(q.author)}</small>` : ''}
       <div class="ic">
         <button type="button" data-a="copy" data-k="quotes" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
-        <button type="button" class="gold" data-a="card" data-k="quotes" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
+        <button type="button" class="wa" data-a="wa" data-k="quotes" data-i="${i}" aria-label="مشاركة عبر واتساب" title="مشاركة عبر واتساب">${ICO.wa}</button>
         ${x ? `<a href="${x}" target="_blank" rel="noopener" aria-label="عرض على X" title="عرض على X">${IC.x}</a>` : ''}
       </div></div>
     </div>`;
@@ -1036,7 +1043,7 @@ const tcards = TH.map(i => { const t = THOUGHTS[i]; const d = dOf(t); const x = 
     ${t.text ? `<p class="tx${t.fmt?' rt':''}">${rich(t)}</p><button type="button" class="rm" hidden>اقرأ المزيد</button>` : ''}
     <div class="ft">
       <button type="button" data-a="copy" data-k="thoughts" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
-      <button type="button" class="gold" data-a="card" data-k="thoughts" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
+      <button type="button" class="wa" data-a="wa" data-k="thoughts" data-i="${i}" aria-label="مشاركة عبر واتساب" title="مشاركة عبر واتساب">${ICO.wa}</button>
       ${x ? `<a href="${x}" target="_blank" rel="noopener" aria-label="عرض على X" title="عرض على X">${IC.x}</a>` : ''}
     </div></div>`;
   $('#journal').appendChild(el); return el; });
@@ -1094,7 +1101,7 @@ const io = new IntersectionObserver(es => es.forEach(en => {
 const src = (k,i) => k==='books' ? BOOKS[i] : k==='quotes' ? QUOTES[i] : THOUGHTS[i];
 function plainText(k,o){
   if(k==='books') return `${o.text||''}${o.title ? `\n\n📖 ${o.title}${o.author ? ' — '+o.author : ''}` : ''}\n— ${SITE.name}`;
-  if(k==='quotes') return `«${o.text}»\n— ${o.book}، ${o.author}`;
+  if(k==='quotes') return `«${o.text}»\n— ${o.book ? o.book + (o.author ? '، '+o.author : '') : 'من قراءات '+SITE.name}`;
   return `${o.text}\n— ${SITE.name}`;
 }
 document.addEventListener('click', async e => {
@@ -1103,7 +1110,8 @@ document.addEventListener('click', async e => {
   const txt = plainText(k,o) + `\n${SITE.url}`;
   if(b.dataset.a === 'copy'){
     try{ await navigator.clipboard.writeText(txt); toast('تم النسخ'); }catch(_){ toast('تعذّر النسخ'); }
-  } else { makeCard(k,o,txt); }
+  } else if(b.dataset.a === 'wa'){ window.open('https://wa.me/?text=' + encodeURIComponent(txt), '_blank', 'noopener'); }
+  else { makeCard(k,o,txt); }
 });
 
 function wrap(ctx, text, maxW){
