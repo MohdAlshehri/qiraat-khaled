@@ -244,15 +244,16 @@ footer a{color:var(--gold)}
 
 /* الخواطر: شبكة بطاقات موحدة */
 .tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
-.tcard{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;padding:20px 22px 14px;box-shadow:var(--shadow);transition:box-shadow .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
+.tcard{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);transition:box-shadow .3s,transform .3s cubic-bezier(.2,.8,.2,1)}
 .tcard:hover{transform:translateY(-4px);box-shadow:0 2px 4px rgba(23,54,93,.08),0 22px 40px -16px rgba(23,54,93,.32)}
 .tcard .th{display:flex;align-items:center;gap:12px}
 .tcard .th .mk{flex:none;width:40px;height:40px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-family:Amiri,serif;font-size:30px;line-height:1;padding-top:8px;box-sizing:border-box}
 .tcard .th time{flex:1;font-size:12.5px;color:var(--gold-ink);line-height:1.5}
-.tcard .tv{all:unset;flex:none;width:64px;height:64px;border-radius:12px;overflow:hidden;cursor:zoom-in;box-shadow:0 6px 14px rgba(23,54,93,.25);transition:transform .3s}
-.tcard .tv:hover{transform:scale(1.06)}
-.tcard .tv:focus-visible{outline:3px solid var(--gold)}
-.tcard .tv img{width:100%;height:100%;object-fit:cover;display:block}
+.tcard .tv{all:unset;display:block;flex:none;aspect-ratio:16/10;overflow:hidden;background:var(--navy2);cursor:zoom-in}
+.tcard .tb{flex:1;display:flex;flex-direction:column;gap:12px;padding:18px 22px 14px}
+.tcard .tv:hover img{transform:scale(1.05)}
+.tcard .tv:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.tcard .tv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .tcard .tx{margin:0;font-family:Amiri,serif;font-size:18.5px;line-height:1.9;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:8;overflow:hidden;text-align:justify;text-align-last:right;word-spacing:.02em}
 .tcard.open .tx{-webkit-line-clamp:unset;display:block}
 .tcard .rm{all:unset;cursor:pointer;align-self:flex-start;font-size:13.5px;font-weight:600;color:var(--gold-ink);padding:2px 0;border-bottom:1px dashed var(--gold)}
@@ -976,14 +977,14 @@ const TH = THOUGHTS.map((t,i) => i).sort((a,b) => (dOf(THOUGHTS[b])||0) - (dOf(T
 const tcards = TH.map(i => { const t = THOUGHTS[i]; const d = dOf(t); const x = xUrl(t.id);
   const el = document.createElement('article'); el.className = 'tcard'; el.dataset.q = norm(t.text);
   el.innerHTML = `
-    <div class="th"><span class="mk" aria-hidden="true">”</span><time title="${d ? both(d) : ''}">${d ? both(d) : ''}</time>
-      ${t.img ? `<button type="button" class="tv" data-tz="${i}" aria-label="تكبير الصورة"><img src="${med(t.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>` : ''}</div>
+    ${t.img ? `<button type="button" class="tv" data-tz="${i}" aria-label="تكبير الصورة"><img src="${med(t.img)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></button>` : ''}
+    <div class="tb"><div class="th"><span class="mk" aria-hidden="true">”</span><time title="${d ? both(d) : ''}">${d ? both(d) : ''}</time></div>
     ${t.text ? `<p class="tx">${linkAt(esc(clean(t.text)))}</p><button type="button" class="rm" hidden>اقرأ المزيد</button>` : ''}
     <div class="ft">
       <button type="button" data-a="copy" data-k="thoughts" data-i="${i}" aria-label="نسخ" title="نسخ">${ICO.copy}</button>
       <button type="button" class="gold" data-a="card" data-k="thoughts" data-i="${i}" aria-label="شاركها في الحالة" title="شاركها في الحالة">${ICO.share}</button>
       ${x ? `<a href="${x}" target="_blank" rel="noopener" aria-label="عرض على X" title="عرض على X">${IC.x}</a>` : ''}
-    </div>`;
+    </div></div>`;
   $('#journal').appendChild(el); return el; });
 function tcheck(){ requestAnimationFrame(() => tcards.forEach(c => { const t = c.querySelector('.tx'), m = c.querySelector('.rm'); if(t && m && !c.classList.contains('open')) m.hidden = t.scrollHeight <= t.clientHeight + 2; })); }
 $('#journal').addEventListener('click', e => { const z = e.target.closest('[data-tz]'); if(z){ const t = THOUGHTS[+z.dataset.tz];
