@@ -1060,10 +1060,31 @@ $('#tmore button').onclick = () => { tShown += 12; filter(); };
 
 /* ===== شبكة متراصة ===== */
 function mz(el){ if(!el) return; el.classList.add('mz'); const kids=[...el.children].filter(c=>!c.classList.contains('hidden'));
-  kids.forEach(c=>{ c.style.gridRowEnd=''; }); 
   kids.forEach(c=>{ const mb=parseFloat(getComputedStyle(c).marginBottom)||0; c.style.gridRowEnd='span '+Math.ceil((c.getBoundingClientRect().height+mb)/2); }); }
-function mzAll(){ requestAnimationFrame(()=>{ mz($('#shelf')); mz($('#qgrid')); mz($('#journal')); }); }
-addEventListener('resize', () => { clearTimeout(mzAll.t); mzAll.t = setTimeout(mzAll, 160); });
+function mzAll(){ requestAnimationFrame(()=>{ mz($('#shelf')); mz($('#qgrid')); mz($('#journal')); if(pin && !pin.moving && performance.now() < pin.until) scrollTo(0, pin.tgt()); }); }
+let lastW = innerWidth;
+addEventListener('resize', () => { if(innerWidth === lastW) return; lastW = innerWidth; clearTimeout(mzAll.t); mzAll.t = setTimeout(mzAll, 160); });
+/* انتقال ثابت للأقسام: يتتبع موضع القسم أثناء الحركة ويثبّته حتى تكتمل الصور (يعالج قفز الصفحة في سفاري الآيفون) */
+var pin = null;
+function goTo(id){
+  const el = document.getElementById(id); if(!el) return;
+  const root = document.documentElement;
+  const off = () => parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+  const tgt = () => Math.max(0, Math.min(el.getBoundingClientRect().top + scrollY - off(), root.scrollHeight - innerHeight));
+  const start = scrollY, t0 = performance.now(), dur = 600;
+  pin = { tgt, moving:true, until: t0 + dur + 2500 };
+  root.style.scrollBehavior = 'auto';
+  const step = now => { if(!pin) { root.style.scrollBehavior = ''; return; }
+    const p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+    scrollTo(0, start + (tgt() - start) * e);
+    if(p < 1) requestAnimationFrame(step); else { pin.moving = false; root.style.scrollBehavior = ''; } };
+  requestAnimationFrame(step);
+  if(history.replaceState) history.replaceState(null, '', '#' + id);
+}
+['touchstart','wheel','keydown'].forEach(t => addEventListener(t, () => { if(pin && !pin.moving) pin = null; }, {passive:true}));
+document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if(!a) return;
+  const id = a.getAttribute('href').slice(1); if(!id || id === 'top' || !document.getElementById(id)) return;
+  e.preventDefault(); goTo(id); });
 if(document.fonts) document.fonts.ready.then(mzAll);
 document.addEventListener('click', e => { if(e.target.closest('.rm,#more button,#qmore button,#tmore button,#kinds button')) setTimeout(mzAll, 30); });
 document.addEventListener('load', e => { if(e.target.tagName==='IMG') { clearTimeout(mzAll.i); mzAll.i=setTimeout(mzAll,120); } }, true);
