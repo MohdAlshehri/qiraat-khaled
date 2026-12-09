@@ -297,7 +297,7 @@ footer a{color:var(--gold)}
 .ksa-tx::after{content:"";display:block;margin:7px auto 0;width:56px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#1F8A4C 20%,#1F8A4C 80%,transparent)}
 @media (max-width:860px){
   .hero::after{width:300px;top:auto;bottom:40px;inset-inline-end:-80px;opacity:.035}
-  .ksa{inset-inline-end:16px;top:26px;gap:8px;width:104px}
+  .ksa{inset-inline-end:16px;top:18px;gap:7px;width:104px}
   .ksa-seal{width:80px;height:80px;box-shadow:0 0 0 4px rgba(217,185,120,.06),0 0 0 5px rgba(217,185,120,.26),0 10px 24px rgba(0,0,0,.25)}
   .ksa-seal::before{inset:5px}
   .ksa-em{width:70%}
@@ -308,6 +308,10 @@ footer a{color:var(--gold)}
 @media (max-width:380px){.ksa{width:92px;inset-inline-end:12px}.ksa-seal{width:70px;height:70px}.ksa-tx b{font-size:12px}}
 .ic .wa,.ft .wa,.act.wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
 .ic .wa:hover,.ft .wa:hover,.act.wa:hover{background:#1EBE5A!important;border-color:#1EBE5A!important}
+.ksa-est{display:flex;flex-direction:column;align-items:center;gap:1px;margin-top:2px}
+.ksa-est small{font-size:12px;letter-spacing:.04em;color:rgba(220,229,239,.72)}
+.ksa-est b{font-family:Amiri,serif;font-size:20px;font-weight:700;color:var(--gold);line-height:1.3}
+@media (max-width:860px){.ksa-est{margin-top:0}.ksa-est small{font-size:10px}.ksa-est b{font-size:13.5px}}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -346,6 +350,7 @@ footer a{color:var(--gold)}
     <div class="ksa" aria-label="المملكة العربية السعودية">
       <span class="ksa-seal"><i class="ksa-em" aria-hidden="true"></i></span>
       <span class="ksa-tx"><b>المملكة العربية السعودية</b><small>Kingdom of Saudi Arabia</small></span>
+      <span class="ksa-est"><small>تأسست المدونة</small><b>١ رجب ١٤٤٨هـ</b></span>
     </div>
     <span class="eyebrow">مدونة شخصية</span>
     <h1>خالد الواصل<span class="kunya">(أبو عبدالرحمن)</span></h1>
