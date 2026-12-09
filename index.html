@@ -98,7 +98,7 @@ section.part{padding:72px 0 24px}
 .book .bd{flex:1;display:flex;flex-direction:column;gap:10px;padding:18px 20px 14px}
 .book .hd b{display:block;font-family:Amiri,serif;font-size:21px;line-height:1.45;color:var(--navy);font-weight:700}
 .book .hd small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
-.book .tx{margin:0;font-family:Amiri,serif;font-size:17.5px;line-height:1.8;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:10;overflow:hidden}
+.book .tx{margin:0;font-family:Amiri,serif;font-size:17.5px;line-height:1.8;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;display:block;overflow:hidden}
 .book.open .tx{-webkit-line-clamp:unset;display:block}
 .book .tx a{color:var(--navy2);text-decoration:none;border-bottom:1px solid var(--gold)}
 .book .rm{all:unset;cursor:pointer;align-self:flex-start;font-size:13.5px;font-weight:600;color:var(--gold-ink);padding:2px 0;border-bottom:1px dashed var(--gold)}
@@ -114,7 +114,7 @@ section.part{padding:72px 0 24px}
 .book.feat .cv{aspect-ratio:auto;width:48%;min-height:360px}
 .book.feat .bd{padding:26px 28px 18px}
 .book.feat .hd b{font-size:26px}
-.book.feat .tx{font-size:19px;-webkit-line-clamp:12}
+.book.feat .tx{font-size:19px;-webkit-line-clamp:unset}
 .book.feat::before{content:"أحدث تعليق";position:absolute;z-index:2;top:14px;right:14px;background:var(--navy);color:var(--gold);font-size:12.5px;font-weight:600;padding:0 12px;border-radius:999px;line-height:26px}
 .book.feat .badge{display:none}
 .book.pin.feat::before{content:"📌 مثبّتة"}
@@ -145,7 +145,7 @@ section.part{padding:72px 0 24px}
 .qcard:hover{transform:translateY(-4px);box-shadow:0 22px 40px -16px rgba(23,54,93,.45)}
 .qcard::before{content:"”";position:absolute;top:-30px;left:14px;font-family:Amiri,serif;font-size:170px;line-height:1;color:var(--gold);opacity:.18;pointer-events:none}
 .qcard::after{content:"";position:absolute;inset:auto -70px -90px auto;width:200px;height:200px;border-radius:50%;border:1px solid rgba(217,185,120,.2);pointer-events:none}
-.qcard blockquote{position:relative;margin:0;font-family:Amiri,serif;font-size:19px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:12;overflow:hidden}
+.qcard blockquote{position:relative;margin:0;font-family:Amiri,serif;font-size:19px;line-height:1.8;white-space:pre-line;overflow-wrap:anywhere;display:block;overflow:hidden}
 .qcard.open blockquote{-webkit-line-clamp:unset;display:block}
 .qcard .rm{all:unset;cursor:pointer;align-self:flex-start;font-size:13.5px;font-weight:600;color:var(--gold);border-bottom:1px dashed rgba(217,185,120,.6)}
 .qcard .rm[hidden]{display:none}
@@ -166,7 +166,7 @@ section.part{padding:72px 0 24px}
 .qcard .ic button:hover,.qcard .ic a:hover{border-color:var(--gold);background:rgba(255,255,255,.12)}
 .qcard .ic .gold{background:var(--gold);border-color:var(--gold);color:var(--navy)}
 .qcard.feat{grid-column:span 2;padding:34px 36px 18px}
-.qcard.feat blockquote{font-size:24px;-webkit-line-clamp:10}
+.qcard.feat blockquote{font-size:24px;-webkit-line-clamp:unset}
 .qcard.hidden{display:none}
 @media (max-width:1020px){.qgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.qgrid{grid-template-columns:1fr;gap:18px}.qcard.feat{grid-column:auto;padding:26px 22px 16px}.qcard.feat blockquote{font-size:21px}}
@@ -254,7 +254,7 @@ footer a{color:var(--gold)}
 .tcard .tv:hover img{transform:scale(1.05)}
 .tcard .tv:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
 .tcard .tv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.tcard .tx{margin:0;font-family:Amiri,serif;font-size:18.5px;line-height:1.8;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:13;overflow:hidden;text-align:right}
+.tcard .tx{margin:0;font-family:Amiri,serif;font-size:18.5px;line-height:1.8;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere;display:block;overflow:hidden;text-align:right}
 .tcard.open .tx{-webkit-line-clamp:unset;display:block}
 .tcard .rm{all:unset;cursor:pointer;align-self:flex-start;font-size:13.5px;font-weight:600;color:var(--gold-ink);padding:2px 0;border-bottom:1px dashed var(--gold)}
 .tcard .rm[hidden]{display:none}
@@ -270,6 +270,11 @@ footer a{color:var(--gold)}
 .lb.loading img{opacity:0}
 .lb.loading::after{content:"";position:fixed;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid rgba(217,185,120,.3);border-top-color:var(--gold);animation:lbspin .8s linear infinite}
 @keyframes lbspin{to{transform:rotate(360deg)}}
+
+/* شبكة متراصة بلا فراغات: الأعمدة متساوية والارتفاع حسب المحتوى */
+.shelf.mz,.qgrid.mz,.tgrid.mz{grid-auto-rows:2px;row-gap:0;align-items:start}
+.mz>*{margin-bottom:24px}
+@media (max-width:640px){.mz>*{margin-bottom:18px}}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -890,7 +895,7 @@ const clean = t => String(t||'')
   .replace(/([ء-ي])\((?=\S)/g,'$1 (').replace(/\)(?=[ء-ي])/g,') ')
   .replace(/^[ \t]*[-=–][ \t]*/gm,'• ')
   .replace(/[ \t]{2,}/g,' ').replace(/[ \t]+$/gm,'').replace(/^[ \t]+/gm,'')
-  .replace(/\n{2,}/g,'\n').trim()
+  .replace(/\n{2,}/g,'\n').replace(/\n([:،؛])[ \t]*/g,'$1\n').trim()
   .split('\n').reduce((a,l) => { const p = a[a.length-1];
     if(p !== undefined && p.length >= 24 && !/[،,.:؛;؟?!٠…)\]»"'*]$/.test(p) && !/^(•|[0-9٠-٩]|\(|«|"|قال|يقول|س |ج )/.test(l)) a[a.length-1] = p + ' ' + l; else a.push(l); return a; }, []).join('\n');
 const linkAt = h => h.replace(/@(\w{1,30})/g, '<a href="https://x.com/$1" target="_blank" rel="noopener" dir="ltr">@$1</a>');
@@ -927,7 +932,7 @@ function layout(){
   const vis = cards.filter(c => !c.classList.contains('hidden'));
   const sh = $('#shelf'); sh.innerHTML = '';
   vis.forEach((c,k) => { c.classList.toggle('feat', k === 0 && !bKind && !$('#q').value.trim()); sh.appendChild(c); });
-  requestAnimationFrame(() => vis.forEach(c => { const t = c.querySelector('.tx'), m = c.querySelector('.rm'); if(t && m && !c.classList.contains('open')) m.hidden = t.scrollHeight <= t.clientHeight + 2; }));
+  requestAnimationFrame(() => vis.forEach(c => { const t = c.querySelector('.tx'), m = c.querySelector('.rm'); if(t && m && !c.classList.contains('open')) m.hidden = t.scrollHeight <= t.clientHeight + 2; })); mzAll();
 }
 let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(layout, 150); });
 if(document.fonts) document.fonts.ready.then(() => layout());
@@ -1002,6 +1007,16 @@ let qShown = 12, tShown = 12;
 $('#qmore button').onclick = () => { qShown += 12; filter(); };
 $('#tmore button').onclick = () => { tShown += 12; filter(); };
 
+
+/* ===== شبكة متراصة ===== */
+function mz(el){ if(!el) return; el.classList.add('mz'); const kids=[...el.children].filter(c=>!c.classList.contains('hidden'));
+  kids.forEach(c=>{ c.style.gridRowEnd=''; }); 
+  kids.forEach(c=>{ const mb=parseFloat(getComputedStyle(c).marginBottom)||0; c.style.gridRowEnd='span '+Math.ceil((c.getBoundingClientRect().height+mb)/2); }); }
+function mzAll(){ requestAnimationFrame(()=>{ mz($('#shelf')); mz($('#qgrid')); mz($('#journal')); }); }
+addEventListener('resize', () => { clearTimeout(mzAll.t); mzAll.t = setTimeout(mzAll, 160); });
+if(document.fonts) document.fonts.ready.then(mzAll);
+document.addEventListener('click', e => { if(e.target.closest('.rm,#more button,#qmore button,#tmore button,#kinds button')) setTimeout(mzAll, 30); });
+document.addEventListener('load', e => { if(e.target.tagName==='IMG') { clearTimeout(mzAll.i); mzAll.i=setTimeout(mzAll,120); } }, true);
 /* ===== البحث ===== */
 const q = $('#q');
 function filter(){
@@ -1017,6 +1032,7 @@ function filter(){
   let nt=0; tcards.forEach(el => { const h=hit(el); el.classList.toggle('hidden',!h || nt >= tShown); nt+=h; }); tcheck();
   $('#tmore').classList.toggle('hidden', nt <= tShown);
   $('#e-thoughts').style.display = nt ? 'none' : 'block';
+  mzAll();
 }
 q.addEventListener('input', () => { bShown = PAGE; qShown = 12; tShown = 12; filter(); });
 filter();
