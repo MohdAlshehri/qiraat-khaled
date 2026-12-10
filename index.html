@@ -53,7 +53,7 @@ header.top{position:sticky;top:0;z-index:30;background:rgba(247,243,232,.92);bac
 .hero h1{margin-bottom:0}
 .hero h1 .kunya{display:flex;align-items:center;gap:14px;margin-top:.1em;font-size:clamp(24px,3.8vw,36px);line-height:1.5;color:var(--gold);font-weight:700;letter-spacing:.01em}
 .hero h1 .kunya::after{content:"";flex:0 0 clamp(40px,7vw,90px);height:2px;border-radius:2px;background:linear-gradient(to left,var(--gold),transparent)}
-.hero h1 + .tag{margin-top:16px;padding-top:14px;border-top:1px solid rgba(217,185,120,.22);max-width:560px}
+.hero h1 + .tag,.hero .roles + .tag{margin-top:16px;padding-top:14px;border-top:1px solid rgba(217,185,120,.22);max-width:560px}
 .hero .tag{margin:0;font-family:Amiri,serif;font-size:clamp(20px,3vw,26px);color:#DCE5EF}
 .search{margin-top:28px;display:flex;align-items:center;gap:10px;background:#fff;border-radius:16px;padding:0 16px;min-height:58px;max-width:560px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .search input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink);min-height:56px}
@@ -312,7 +312,7 @@ footer a{color:var(--gold)}
 .ksa-est small{font-size:12px;letter-spacing:.04em;color:rgba(220,229,239,.72)}
 .ksa-est b{font-family:Amiri,serif;font-size:20px;font-weight:700;color:var(--gold);line-height:1.3}
 .ksa-est em{font-style:normal;font-size:12.5px;color:rgba(220,229,239,.7);letter-spacing:.02em}
-@media (max-width:860px){.hero h1 + .tag{margin-top:30px}.ksa-est em{font-size:10px}.ksa-est{margin-top:0}.ksa-est small{font-size:10px}.ksa-est b{font-size:13.5px}}
+@media (max-width:860px){.hero h1 + .tag,.hero .roles + .tag{margin-top:22px}.ksa-est em{font-size:10px}.ksa-est{margin-top:0}.ksa-est small{font-size:10px}.ksa-est b{font-size:13.5px}}
 .vis{margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:14px 28px;align-items:center;padding:16px 20px;border-radius:var(--r);background:linear-gradient(135deg,rgba(217,185,120,.13),rgba(255,255,255,.04));border:1px solid rgba(217,185,120,.3);color:#fff}
 .vis[hidden],.vis [hidden]{display:none!important}
 .vis-n{display:flex;align-items:center;gap:22px}
@@ -326,6 +326,14 @@ footer a{color:var(--gold)}
 .vis-c li .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#F3DFA8);border-radius:6px;transition:width .9s cubic-bezier(.2,.8,.2,1)}
 .vis-c li .cv{color:var(--gold);font-size:12px}
 @media (max-width:760px){.vis{grid-template-columns:1fr}.vis-n{gap:14px}.vis-n>div+div{padding-inline-start:14px}.vis-n b{font-size:26px}}
+.roles{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.roles li{display:inline-flex;align-items:center;gap:10px;padding:6px 16px 6px 8px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(217,185,120,.3);color:#EEF2F7;font-size:clamp(14px,1.6vw,16px);font-weight:500;line-height:1.4;opacity:0;transform:translateY(6px);animation:roleIn .6s cubic-bezier(.2,.8,.2,1) forwards}
+.roles li:nth-child(2){animation-delay:.12s}.roles li:nth-child(3){animation-delay:.24s}
+.roles .ri{flex:0 0 32px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#F3DFA8,#D9B978 55%,#A9823F);color:var(--navy);box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.roles .ri-d{font-family:Amiri,serif;font-size:21px;font-weight:700;line-height:1;padding-bottom:4px}
+@keyframes roleIn{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.roles li{animation:none;opacity:1;transform:none}}
+@media (max-width:860px){.roles{flex-direction:column;align-items:flex-start;gap:8px;margin-top:16px}.roles li{padding:5px 14px 5px 6px}.roles .ri{flex-basis:28px;width:28px;height:28px}.roles .ri svg{width:16px;height:16px}.roles .ri-d{font-size:18px}}
 </style>
 <!-- PWA:START -->
 <link rel="manifest" href="manifest.webmanifest">
@@ -368,6 +376,11 @@ footer a{color:var(--gold)}
     </div>
     <span class="eyebrow">مدونة شخصية</span>
     <h1>خالد الواصل<span class="kunya">(أبو عبدالرحمن)</span></h1>
+    <ul class="roles" aria-label="نبذة">
+      <li><span class="ri ri-d" aria-hidden="true">ض</span><span>معلم لغة عربية</span></li>
+      <li><span class="ri" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3.5 19c.7-3 2.9-4.6 5.5-4.6s4.8 1.6 5.5 4.6"/><circle cx="17" cy="9" r="2.2"/><path d="M16 14.5c2.3-.2 4 1.2 4.6 4"/></svg></span><span>مشرف نادي القرّاء في مدينتي</span></li>
+      <li><span class="ri" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10.3 5 8 4.5 3.5 4.5v13c4.5 0 6.8.5 8.5 2 1.7-1.5 4-2 8.5-2v-13C16 4.5 13.7 5 12 6.5z"/><path d="M12 6.5v13"/><path d="M15.6 9.2c.5-.6 1.6-.5 1.9.3.3.8-.5 1.5-1.9 2.5-1.4-1-2.2-1.7-1.9-2.5.3-.8 1.4-.9 1.9-.3z" fill="currentColor" stroke="none"/></svg></span><span>محب للقراءة</span></li>
+    </ul>
     <p class="tag">كتب قرأتها، وكلمات استوقفتني، وخواطر كتبتها</p>
     <label class="search" id="sbox">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -389,11 +402,11 @@ footer a{color:var(--gold)}
         <b>خواطر</b><span>تأملات وكلمات بقلم خالد</span><i data-count="thoughts"></i>
       </a>
     </div>
-    <div class="vis" id="vis" hidden aria-label="إحصاءات الزوار">
+    <div class="vis" id="vis" aria-label="إحصاءات الزوار">
       <div class="vis-n">
         <span class="vis-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 19.5c.8-3.2 3.2-5 6-5s5.2 1.8 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M15.6 14.6c2.6-.4 4.6 1.2 5.4 4.4"/></svg></span>
-        <div><small>الزوار منذ إطلاق المدونة</small><b id="visT" dir="ltr">0</b></div>
-        <div id="vis28Box" hidden><small>آخر 28 يومًا</small><b id="vis28" dir="ltr">0</b></div>
+        <div><small>الزوار منذ إطلاق المدونة</small><b id="visT" dir="ltr">—</b></div>
+        <div id="vis28Box"><small>آخر 28 يومًا</small><b id="vis28" dir="ltr">—</b></div>
       </div>
       <div class="vis-c" id="visCBox" hidden><small>الزوار حسب الدولة</small><ul id="visC"></ul></div>
     </div>
@@ -460,7 +473,7 @@ footer a{color:var(--gold)}
 
 <script>
 /* ===== البيانات (تصير لاحقاً blog.json) ===== */
-const SITE = { name:'خالد الواصل', handle:'khaledalwasel', url:location.href.split('#')[0], counter:'' }; // counter: رمز حساب GoatCounter (مثل khaledalwasel)
+const SITE = { name:'خالد الواصل', handle:'khaledalwasel', url:location.href.split('#')[0], counter:'khaledalwasel' }; // counter: رمز حساب GoatCounter (مثل khaledalwasel)
 
 const BOOKS = [
   {"id": "2128190548670631946", "text": "بحمدالله وفضله\nوصلني ضيف كريم ثقيل\n(مؤلفات الشيخ :\nمحمد بن عبدالوهاب )\nلمكتبتي من مصر الحبيبة\nوقد يكون نادر الوجود\nمن هذا الحساب\n\n@hsyn05204055516\n\nأخ فاضل محترم\nجميل التعامل", "kind": "وصل لمكتبتي", "cover": "https://pbs.twimg.com/media/HYjaAlkXIAAObN0?format=jpg&name=small", "coverL": "https://pbs.twimg.com/media/HYjaAlkXIAAObN0?format=jpg&name=large", "title": "مؤلفات الشيخ محمد بن عبدالوهاب", "author": "الشيخ محمد بن عبدالوهاب", "cat": "تراث وعقيدة", "fmt": "بحمدالله وفضله وصلني ضيف كريم ثقيل (مؤلفات الشيخ: محمد بن عبدالوهاب) لمكتبتي من مصر الحبيبة، وقد يكون نادر الوجود.\n\nمن هذا الحساب: @hsyn05204055516\nأخ فاضل محترم جميل التعامل."},
@@ -1250,7 +1263,7 @@ async function makeCard(k,o,txt){
 
 /* ===== الإحصاءات (GoatCounter) — تظهر اللوحة بعد أول زيارة، وإن تعطلت الخدمة تعمل المدونة عادياً ===== */
 (function(){
-  const code = (SITE.counter || '').trim(); if(!code) return;
+  const code = (SITE.counter || '').trim(); if(!code){ $('#vis').hidden = true; return; }
   const base = /^https?:\/\//.test(code) ? code.replace(/\/+$/,'') : 'https://' + code + '.goatcounter.com';
   const local = /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:';
   const en = n => Number(n).toLocaleString('en-US');
@@ -1284,7 +1297,7 @@ async function makeCard(k,o,txt){
   const d28 = new Date(Date.now() - 27*86400000).toISOString().slice(0,10);
   Promise.all([hits(), stats(), hits(d28)]).then(([n, st, n28]) => {
     const total = Math.max(n||0, (st&&st.total)||0); if(!total) return;
-    $('#vis').hidden = false; up($('#visT'), total);
+    up($('#visT'), total);
     const last = Math.min(total, Math.max(n28||0, (st&&st.last28)||0)); if(last){ $('#vis28Box').hidden = false; up($('#vis28'), last); }
     const ARAB = new Set(['SA','AE','KW','QA','BH','OM','YE','IQ','SY','JO','LB','PS','EG','SD','LY','TN','DZ','MA','MR','SO','DJ','KM']);
     // الدول العربية فقط، والنسب محسوبة بينها، ولا يُذكر عدد الدول
